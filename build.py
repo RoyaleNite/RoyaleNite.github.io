@@ -484,6 +484,7 @@ def foot():
     <a href="/#earlier">Earlier work</a>
     <a href="/#about">About</a>
     <a href="https://shifties.co.za">shifties.co.za</a>
+    <a href="https://ko-fi.com/royalenite" rel="noopener">Support my free tools</a>
   </nav>
   <p class="legal">© {YEAR} Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
 </footer>
