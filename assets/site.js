@@ -1,5 +1,5 @@
 // Small things only: parts rise in as they are scrolled to, the work can be filtered,
-// the foot shows the time in Mbombela, and the clip stays still for anyone who asked for less motion.
+// and the clip stays still for anyone who asked for less motion.
 (function () {
   var root = document.documentElement;
 
@@ -30,19 +30,6 @@
       });
     });
   });
-
-  // the time where I am
-  var clock = document.querySelector('[data-clock]');
-  if (clock && window.Intl) {
-    var tick = function () {
-      try {
-        var t = new Intl.DateTimeFormat('en-ZA', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Johannesburg' }).format(new Date());
-        clock.textContent = t + ' here now (UTC+2)';
-      } catch (err) { /* keep the plain text */ }
-    };
-    tick();
-    setInterval(tick, 30000);
-  }
 
   // less motion: no autoplay
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

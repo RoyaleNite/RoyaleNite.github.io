@@ -303,10 +303,6 @@ def foot():
     <span class="big">GitHub</span>
     <span class="addr">github.com/RoyaleNite</span>
   </a>
-  <div class="tile">
-    <span class="big">Mbombela, South Africa</span>
-    <span class="addr" data-clock>South African Standard Time, UTC+2</span>
-  </div>
   <nav class="tile" aria-label="Footer">
     <a href="/#work">Work</a>
     <a href="/#now">Now</a>
@@ -401,11 +397,11 @@ def home():
       </div>''' for g, rows in TOOLS)
 
     return head("Waldre Roos · Software developer",
-                "Software developer in Mbombela, South Africa. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.",
+                "South African software developer. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.",
                 "/") + top() + f"""<main id="main">
 <section class="band" aria-label="Introduction">
   <div class="say">
-    <h1>Waldre Roos, software developer</h1>
+    <h1>Waldre Roos, South&nbsp;African software developer</h1>
     <p>I design, build and run software end to end: the interface, the API, the installer and the servers under it. Seven projects are below, each with its real screens.</p>
   </div>
   <div class="now" id="now">
@@ -431,12 +427,11 @@ def home():
 
 <section class="about" id="about" aria-label="About">
   <dl class="facts" data-r>
-    <dt>Based in</dt><dd>Mbombela, South Africa</dd>
     <dt>Code</dt><dd><a href="{GITHUB}">github.com/RoyaleNite</a></dd>
     <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
   </dl>
   <div class="story" data-r>
-    <p><strong>I'm Waldre Roos, a software developer in Mbombela, South Africa.</strong> I build the whole of a product, from its screens to the servers it runs on. <a href="/work/shifties">Shifties</a>, my rostering product, is used by restaurants, guest houses and schools. <a href="/work/seqwence">Seqwence</a>, my video editor, went into public Beta in November 2026.</p>
+    <p><strong>I'm Waldre Roos, a South African software developer.</strong> I build the whole of a product, from its screens to the servers it runs on. <a href="/work/shifties">Shifties</a>, my rostering product, is used by restaurants, guest houses and schools. <a href="/work/seqwence">Seqwence</a>, my video editor, went into public Beta in November 2026.</p>
     <p>Most of it is React and TypeScript in front of Django or Node, on Linux servers I run myself, with deploys that test themselves before they go live. On the desktop it is Electron, C# and a great deal of FFmpeg.</p>
   </div>
 </section>

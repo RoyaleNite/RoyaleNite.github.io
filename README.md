@@ -1,6 +1,6 @@
 # royalenite.github.io
 
-The portfolio of Waldre Roos, a software developer in Mbombela, South Africa: **[royalenite.github.io](https://royalenite.github.io)**.
+The portfolio of Waldre Roos, a South African software developer: **[royalenite.github.io](https://royalenite.github.io)**.
 
 Plain HTML, CSS and a little JavaScript, served by GitHub Pages with no build step on the server.
 
