@@ -1,4 +1,4 @@
-// Small things only: parts rise in as they are scrolled to, the work can be filtered,
+// Small things only: parts rise in as they are scrolled to, the bar marks the section in view,
 // and the clip stays still for anyone who asked for less motion.
 (function () {
   var root = document.documentElement;
@@ -36,21 +36,6 @@
   };
   window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(where); } }, { passive: true });
   where();
-
-  // filters over the work
-  var buttons = document.querySelectorAll('[data-filter]');
-  var projects = document.querySelectorAll('.proj');
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var key = b.getAttribute('data-filter');
-      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      projects.forEach(function (p) {
-        var tags = (p.getAttribute('data-tags') || '').split(' ');
-        p.hidden = key !== 'all' && tags.indexOf(key) === -1;
-        if (!p.hidden) p.querySelectorAll('[data-r]').forEach(function (el) { el.classList.add('in'); });
-      });
-    });
-  });
 
   // less motion: no autoplay
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

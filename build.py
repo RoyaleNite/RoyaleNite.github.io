@@ -15,7 +15,7 @@ YEAR = 2026
 # ---------------------------------------------------------------- projects
 WORK = [
     dict(
-        slug="shifties", name="Shifties", kind="Rostering & bookings", year="2026",
+        slug="shifties", name="Shifties", kind="Rostering & bookings",
         lede="Staff rostering, clock-in, leave and bookings for restaurants, guest houses and schools, billed monthly in rand.",
         link=("shifties.co.za", "https://shifties.co.za"), source="Closed, a commercial product",
         shot=("shifties-roster.jpg", "A week's staff roster made by Shift Scatter, with shift times and days off"),
@@ -39,7 +39,7 @@ WORK = [
                  ("shifties-attendance.jpg", "Time & attendance: every clock-in, with anything unusual flagged")],
     ),
     dict(
-        slug="seqwence", name="Seqwence", kind="Desktop video editor", year="2026",
+        slug="seqwence", name="Seqwence", kind="Desktop video editor",
         lede="A video editor that runs on your own PC: a multi-track timeline, effects, motion tracking, captions and lossless exports.",
         link=None, source="Source-available (FSL-1.1-MIT)",
         shot=("seqwence-editor.jpg", "The Seqwence editor: library, monitor, timeline and effect controls"),
@@ -61,7 +61,7 @@ WORK = [
                  ("seqwence-compare.jpg", "Compare: the edit beside the clips as they were shot")],
     ),
     dict(
-        slug="fit", name="Fit", kind="Training log app", year="2026",
+        slug="fit", name="Fit", kind="Training log app",
         lede="An installable training log: a gym timer, streaks, a year heatmap, weight, sleep and food, and training groups.",
         link=("fit.waldre.co.za", "https://fit.waldre.co.za"), source="Closed",
         shot=None, card="A year of training, one square a day.", colour="c2",
@@ -81,7 +81,7 @@ WORK = [
         gallery=[],
     ),
     dict(
-        slug="household", name="Household", kind="Home & money app", year="2026",
+        slug="household", name="Household", kind="Home & money app",
         lede="Shared shopping lists, a grocery price finder across South African retailers, a budget and a meal planner.",
         link=None, source="Private, made for one household",
         shot=None, card="One search, every shop's price.", colour="c3",
@@ -101,7 +101,7 @@ WORK = [
         gallery=[],
     ),
     dict(
-        slug="entroonce", name="Entroonce", kind="Discord bot", year="2026",
+        slug="entroonce", name="Entroonce", kind="Discord bot",
         lede="A Discord bot that plays each person's intro when they join a voice channel, set up from a page in the browser.",
         link=None, source="Source-available (FSL-1.1-MIT)",
         shot=("entroonce-setup.png", "Entroonce's setup page, finished and ready"),
@@ -118,7 +118,7 @@ WORK = [
         gallery=[],
     ),
     dict(
-        slug="clipstor", name="Clipstor", kind="Windows desktop tool", year="2022",
+        slug="clipstor", name="Clipstor", kind="Windows desktop tool",
         lede="Batch-trim, compress, convert and sort game recordings on Windows, without opening an editor.",
         link=None, source="Closed",
         shot=None, card="A folder of clips, sorted by game and date.", colour="c1",
@@ -134,7 +134,7 @@ WORK = [
         gallery=[],
     ),
     dict(
-        slug="examprepper", name="ExamPrepper", kind="Study tool", year="2023",
+        slug="examprepper", name="ExamPrepper", kind="Study tool",
         lede="Build practice exams from five question types, then sit them as practice tests.",
         link=("github.com/RoyaleNite/ExamPrepper", "https://github.com/RoyaleNite/ExamPrepper"), source="Open source",
         shot=None, card="Five kinds of question, one practice exam.", colour="c4",
@@ -148,6 +148,88 @@ WORK = [
         stack=["C#", ".NET 7", "Windows Forms", "JSON"],
         gallery=[],
     ),
+    dict(
+        slug="wiscare", name="WisCare", kind="Pet care tracker",
+        lede="A phone app for looking after a pet with a long illness: food, medicines, weight and symptoms, with charts, alerts and a daily diary.",
+        link=None, source="Closed",
+        shot=None, card="Every dose, meal and symptom, on one screen.",
+        features=[
+            ("Trackers you define", "Nine kinds, from a yes or no to a tap-along breathing timer, each on its own period with targets, due times and extra details."),
+            ("A Today screen that builds itself", "What is overdue and still to do comes first, then quick-log cards, today's numbers and alerts; done items fold away."),
+            ("Fast, safe logging", "One tap to log with Undo, the last details filled in, and a guard that warns when a medicine is logged too soon after the last dose."),
+            ("Stats from blocks", "Charts are put together from blocks, such as \"B within six hours after A\", and shown as lines, bars, a calendar or a breakdown."),
+            ("Alerts and reminders", "Rules for a threshold, a change, something overdue or gone quiet show on Today and can be pushed to the phone."),
+            ("Carers and export", "A pet is shared by invite, every entry records who logged it, and one button exports everything with a PDF guide for the vet."),
+        ],
+        prose=[
+            "WisCare started for one cat with a rare illness, but nothing about a sick cat is written into it. Trackers, charts and alert rules are all data, and one shared engine works out periods, what is due, chart blocks and the daily summary from whatever has been set up.",
+            "One Node process runs it all: Express serves the API and hands every other request to Next.js, over a single SQLite file. Times are stored in UTC and days are worked out in the household's own timezone.",
+        ],
+        stack=["Next.js 16", "React 19", "TypeScript", "Express 5", "SQLite", "Drizzle", "Tailwind", "Recharts", "Web Push", "Vitest", "Playwright"],
+        gallery=[],
+    ),
+    dict(
+        slug="fortnight", name="Fortnight", kind="Minecraft community site",
+        lede="A website for one Minecraft server's players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.",
+        link=None, source="Closed",
+        shot=("fortnight-dashboard.jpg", "The server dashboard: totals for the period and the reigning champion"),
+        card="Who mined the most this week.",
+        features=[
+            ("Player statistics", "Each player's totals (blocks, mobs, crafting, distance, playtime, biomes) are synced from the game server every few minutes."),
+            ("Leaderboards over time", "A weekly snapshot of every player gives weekly, monthly and all-time rankings in 14 categories, with charts of who moved up."),
+            ("Live server status", "Whether the server is up and how many are playing, read over RCON and pushed to every open page."),
+            ("Link your account with a PIN", "The site gives you a four-digit PIN; type /link and the PIN in the game, and your Minecraft account is tied to your profile."),
+            ("Memories", "Players upload screenshots with a title and a story; others like and comment, and everyone is notified of a new one."),
+            ("A guided way to join", "Five steps take a new player through installing Fabric, the server's mods and resource pack, and adding the server."),
+        ],
+        prose=[
+            "The site treats its database as a cache of the game: totals only, synced on a schedule from the stats mod's own database and the game's stats files. A weekly job freezes a snapshot per player and works out ranks and changes ahead of time, so the boards and trend charts are plain lookups.",
+            "It is a React front end over a Django API, with Channels for the live status, Celery for the scheduled syncs, logins with JWT and optional two-step codes, and Jenkins building both halves in Docker.",
+        ],
+        stack=["React 19", "Tailwind", "Ant Design", "Recharts", "Django", "Django REST", "Channels", "Celery", "Redis", "PostgreSQL", "Docker", "Jenkins"],
+        gallery=[],
+    ),
+    dict(
+        slug="coffee-rewards", name="Coffee Rewards", kind="Loyalty app",
+        lede="A loyalty app for a coffee shop: hold your till slip up to the phone, and the stamps add themselves. Buy five, the sixth is free.",
+        link=None, source="Closed, made for one shop",
+        shot=None, card="The till slip is the loyalty card.",
+        features=[
+            ("Scan a till slip", "The customer holds an ordinary slip up to the phone camera and the stamps are added, with a take-a-photo fallback."),
+            ("A wallet of reward cards", "One card per reward, such as buy five coffees or buy three muffins, filling up as slips are scanned."),
+            ("A single-use code to claim", "A full card shows one QR code; staff scan it at the counter and the customer's screen turns to \"Enjoy!\"."),
+            ("Tools for the counter", "Staff find a customer by name, email or phone, redeem a reward, or scan a stack of slips for them."),
+            ("Rewards the shop sets up", "Each card has its own items that count and look-alikes that never do; new item names seen on slips are added with one tap."),
+            ("Slip rules and a log", "A slip must be a paid tax invoice from this shop, recent, with totals that add up. Every scan, refusal and redemption is logged."),
+        ],
+        prose=[
+            "The slip is read on the phone itself: Tesseract runs against the live camera, and a value only counts once two frames agree. The server then checks the text against the slip rules and reads the photo a second time with a vision model.",
+            "A slip is known by its order number and date under a unique index, and each claim is one atomic statement, so two phones cannot both win. Balances are never stored: they are stamps earned minus stamps spent. It all runs on Cloudflare Workers.",
+        ],
+        stack=["Next.js 16", "React 19", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "Tesseract.js", "Cloudflare Workers", "Workers AI", "Vitest"],
+        gallery=[],
+    ),
+    dict(
+        slug="budgie", name="Budgie", kind="Budgeting app",
+        lede="A personal budget built from your own bank statements: where the money went, what leaks away, and when each savings goal is reached.",
+        link=None, source="Private",
+        shot=("budgie-overview.jpg", "Overview of three pay cycles: what is left over, money in and spent, and the money leaks"),
+        card="From bank statement to budget.",
+        features=[
+            ("Bank statement import", "Drop in a bank's CSV export; it is read in the browser, checked row by row against the bank's running balance, and duplicates are skipped."),
+            ("Automatic sorting", "Every transaction gets a flow and a category from the bank's wording, what it learned per merchant, your own rules, and transfers paired between your accounts."),
+            ("Pay cycles and money leaks", "Reports run from salary to salary, with spending by category, a money-flow chart, and fees, subscriptions and small frequent buys shown at their cost per year."),
+            ("A budget from history", "A monthly plan of income, fixed costs, allowances and saving; repeating payments are found and tracked as paid or not yet."),
+            ("Goals, accounts and plans", "Goals sit in savings accounts with their own interest; plans split a monthly amount between them and show when each goal is reached, up to three side by side."),
+            ("People and shared costs", "Tag a transaction as paid for someone, shared or paid back, and see who owes who."),
+        ],
+        prose=[
+            "The money logic is plain TypeScript with no I/O: statement parsers, the classifier, repeating-payment detection, pay cycles and a month-by-month projection in cents, each with tests beside it. Server actions only load rows, run those functions and save what changed.",
+            "It runs on Supabase. Every table carries its owner with a row-level rule, and foreign keys include the owner too, so a row cannot point at someone else's data even through a bug.",
+        ],
+        stack=["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Tailwind", "shadcn/ui", "Recharts", "Zod", "Vitest"],
+        gallery=[],
+    ),
 ]
 
 
@@ -155,6 +237,7 @@ WORK = [
 # the one enlarged frame, the filters it answers to, and its state today.
 SHEET = dict(
     shifties=dict(
+        group="apps", years=(2025, None), logo="logo-shifties.png", thumb=["shifties-roster.jpg"],
         tags=["live", "web"], state="In use, and still growing",
         big=("video", "shifties-scatter.mp4", "shifties-scatter-poster.jpg",
              "Shift Scatter switching between the timeline, the roster and the printable preview"),
@@ -172,6 +255,7 @@ SHEET = dict(
                 ("shifties-school-cover.jpg", "Schools mode: the printable cover sheet for a teacher who is off")],
     ),
     seqwence=dict(
+        group="apps", years=(2026, None), logo="logo-seqwence.png", thumb=["seqwence-editor.jpg"],
         tags=["live", "desktop", "source"], state="Public Beta since 30 November 2026",
         big=("img", "seqwence-editor.jpg", None, "The Seqwence editor: library, monitor, timeline and effect controls"),
         frames=[("seqwence-tracking.jpg", "Track & follow: the tracked object's box and path on the monitor"),
@@ -182,6 +266,7 @@ SHEET = dict(
                 ("seqwence-timeline.jpg", "The timeline: a video track, an audio track and three clips", 2)],
     ),
     fit=dict(
+        group="apps", years=(2026, None), logo="logo-fit.png", thumb=["fit-stats.jpg"],
         tags=["live", "web"], state="In use",
         shot=("fit-stats.jpg", "Stats: a year of training days on one grid, and gym time by week"),
         big=("img", "fit-stats.jpg", None, "Stats: a year of training days on one grid, and gym time by week"),
@@ -190,20 +275,92 @@ SHEET = dict(
                 ("fit-goals.jpg", "Goals built from what you already do, for the week and the month"),
                 ("fit-catalogue.jpg", "The admin console's exercise catalogue, filed by muscle group")],
     ),
-    household=dict(tags=["live", "web"], state="In use at home"),
+    household=dict(group="apps", years=(2026, None), logo="logo-household.png",
+                   tags=["live", "web"], state="In use at home"),
     entroonce=dict(
+        group="apps", years=(2018, None), logo="logo-entroonce.svg", thumb=["entroonce-start.jpg", "entroonce-done.jpg"],
+        history=[("2018", "The first intro bot, written in JavaScript."),
+                 ("2021", "Rebuilt as a second bot, still in JavaScript."),
+                 ("2024", "Rewritten in Python as Entroonce."),
+                 ("2026", "Published, with a Windows installer, Docker and a setup page in the browser.")],
         tags=["live", "source"], state="Published 26 November 2026", portrait=True,
         frames=[("entroonce-start.jpg", "Entroonce's setup page at the start: paste the bot token"),
                 ("entroonce-done.jpg", "Entroonce's setup page, finished and ready")],
     ),
-    clipstor=dict(tags=["desktop"], state="Finished"),
-    examprepper=dict(tags=["desktop", "source"], state="Unfinished, code open"),
+    wiscare=dict(
+        group="pieces", years=(2026, None), logo="logo-wiscare.png", portrait=True,
+        thumb=["wiscare-today.jpg", "wiscare-stats.jpg", "wiscare-charts.jpg"],
+        tags=["live", "web"], state="In use",
+        frames=[("wiscare-today.jpg", "Today: what has been done, what is due, and nothing urgent"),
+                ("wiscare-quick-log.jpg", "Quick-log cards: food and water in one tap"),
+                ("wiscare-stats.jpg", "Stats: the medicine streak, a three-day tummy watch, weight and appetite"),
+                ("wiscare-charts.jpg", "The weight trend and food per day"),
+                ("wiscare-insights.jpg", "Why she vomited, and a calendar of the days it happened"),
+                ("wiscare-diary.jpg", "The diary: a summary of the day, then every entry"),
+                ("wiscare-tracker-setup.jpg", "Editing a tracker: a live preview and the kinds to choose from"),
+                ("wiscare-alerts.jpg", "Alerts and reminders, each with its rule and a switch")],
+    ),
+    fortnight=dict(
+        group="pieces", years=(2025, None), thumb=["fortnight-dashboard.jpg"],
+        tags=["web"], state="Being built",
+        frames=[("fortnight-dashboard-champions.jpg", "Top champions: the first three in every category"),
+                ("fortnight-dashboard-trends.jpg", "Ranking trends over eight weeks, and the week's podium"),
+                ("fortnight-leaderboard.jpg", "Leaderboards by kills, playtime, mining, crafting and more"),
+                ("fortnight-players.jpg", "Every linked player, with playtime, mobs and deaths"),
+                ("fortnight-player-stats.jpg", "One player's statistics on their profile"),
+                ("fortnight-memories.jpg", "Memories: screenshots shared by the players")],
+    ),
+    **{"coffee-rewards": dict(
+        group="pieces", years=(2026, 2026), portrait=True,
+        thumb=["coffee-wallet.jpg", "coffee-scan-live.jpg", "coffee-claim-qr.jpg"],
+        tags=["web"], state="Made for one shop",
+        frames=[("coffee-wallet.jpg", "The wallet: a coffee card with three of five stamps"),
+                ("coffee-scan-live.jpg", "Scanning a slip: the items are found first, then the order number and time"),
+                ("coffee-scan-done.jpg", "Redeemed: two stamps added from one slip"),
+                ("coffee-wallet-ready.jpg", "A full card, ready to claim"),
+                ("coffee-claim-qr.jpg", "The single-use code to show at the counter"),
+                ("coffee-history.jpg", "History: every slip scanned and every free item"),
+                ("coffee-admin-customers.jpg", "For staff: find a customer and see each card's progress"),
+                ("coffee-admin-rewards.jpg", "For staff: the reward cards, and new items seen on slips")],
+    )},
+    budgie=dict(
+        group="pieces", years=(2026, None), logo="logo-budgie.svg", thumb=["budgie-overview.jpg"],
+        tags=["web"], state="Private",
+        frames=[("budgie-money-flow.jpg", "Money flow: from salary, through needs and wants, to each category"),
+                ("budgie-budget.jpg", "Budget: what is left to plan, money in, and the debit orders it found"),
+                ("budgie-transactions.jpg", "Transactions, sorted into flows and categories"),
+                ("budgie-goals.jpg", "Goals, each with what it needs a month and when it is reached"),
+                ("budgie-compare.jpg", "Compare: three savings plans side by side"),
+                ("budgie-accounts.jpg", "Savings accounts, with interest and the goals inside each")],
+    ),
+    clipstor=dict(group="earlier", years=(2022, 2022), tags=["desktop"], state="Finished"),
+    examprepper=dict(group="earlier", years=(2024, 2024), tags=["desktop", "source"], state="Unfinished, code open"),
 )
 for p in WORK:
     p.update(SHEET[p["slug"]])
     p.setdefault("frames", []); p.setdefault("big", None)
+    p.setdefault("logo", None); p.setdefault("thumb", []); p.setdefault("history", [])
 
-FILTERS = [("all", "Everything"), ("live", "In use now"), ("web", "Web"), ("desktop", "Desktop"), ("source", "Source you can read")]
+# The home page shows the work in three groups, in this order.
+GROUPS = [
+    ("apps", "Current apps", "Apps", "Products I run and keep building."),
+    ("pieces", "Portfolio pieces", "Portfolio", "Smaller builds, each made to solve one problem."),
+    ("earlier", "Earlier work", "Earlier", "Where it started."),
+]
+
+def when(p):
+    """A project's years in words: "2025 to now", "2022", "2021 to 2023"."""
+    a, b = p["years"]
+    if b is None:
+        return f"{a} to now"
+    return str(a) if a == b else f"{a} to {b}"
+
+def in_group(key):
+    return [p for p in WORK if p["group"] == key]
+
+def number(n):
+    words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    return words[n] if n < len(words) else str(n)
 
 # What is being worked on, newest first. Each line comes from that project's own history.
 NOW = [
@@ -216,15 +373,16 @@ NOW = [
 
 # What I work with, and which of the projects above use it.
 TOOLS = [
-    ("Front end", [("React and TypeScript", ["shifties", "fit", "household"]), ("Next.js", ["fit", "household"]),
+    ("Front end", [("React and TypeScript", ["shifties", "fit", "household", "wiscare"]), ("Next.js", ["fit", "household", "coffee-rewards", "budgie"]),
                    ("Tailwind", ["shifties", "fit"]), ("WebGL", ["seqwence"])]),
-    ("Back end", [("Django, Celery and Redis", ["shifties"]), ("Node.js", ["seqwence", "fit", "household"]),
-                  ("Python", ["shifties", "entroonce"]), ("PostgreSQL", ["shifties"]),
-                  ("SQLite", ["fit", "household", "entroonce"])]),
+    ("Back end", [("Django, Celery and Redis", ["shifties", "fortnight"]), ("Node.js", ["seqwence", "fit", "household"]),
+                  ("Python", ["shifties", "entroonce"]), ("PostgreSQL", ["shifties", "coffee-rewards", "budgie"]),
+                  ("SQLite", ["fit", "household", "entroonce", "wiscare"])]),
     ("Desktop and video", [("FFmpeg", ["seqwence", "clipstor"]), ("Electron", ["seqwence"]),
                            ("C# and Windows Forms", ["clipstor", "examprepper"]), ("C++, an OpenFX host", ["seqwence"])]),
-    ("Running it", [("Docker", ["shifties", "entroonce"]), ("nginx on my own Linux servers", ["household"]),
-                    ("Playwright and Vitest", ["household"])]),
+    ("Running it", [("Docker", ["shifties", "entroonce", "fortnight"]), ("nginx on my own Linux servers", ["household", "wiscare"]),
+                    ("Cloudflare Workers", ["coffee-rewards"]),
+                    ("Playwright and Vitest", ["household", "wiscare"])]),
 ]
 BY_SLUG = {p["slug"]: p for p in WORK}
 
@@ -284,8 +442,7 @@ def top(current=""):
     return f"""<header class="top">
   <a class="who" href="/">Waldre Roos</a>
   <nav aria-label="Main">
-    {nav("/#work", "Work", "work")}
-    {nav("/#now", "Now", "now")}
+    {chr(10).join("    " + nav(f"/#{key}", short, key) for key, _, short, _ in GROUPS if in_group(key)).strip()}
     {nav("/#about", "About", "about")}
     <a class="button" href="mailto:{EMAIL}">Email me</a>
   </nav>
@@ -304,8 +461,9 @@ def foot():
     <span class="addr">github.com/RoyaleNite</span>
   </a>
   <nav class="tile" aria-label="Footer">
-    <a href="/#work">Work</a>
-    <a href="/#now">Now</a>
+    <a href="/#apps">Current apps</a>
+    <a href="/#pieces">Portfolio pieces</a>
+    <a href="/#earlier">Earlier work</a>
     <a href="/#about">About</a>
     <a href="https://shifties.co.za">shifties.co.za</a>
   </nav>
@@ -316,79 +474,69 @@ def foot():
 </html>
 """
 
-def links(p, case=True):
+def links(p):
     out = []
-    if case:
-        out.append(f'<a href="/work/{p["slug"]}">How it is made</a>')
     if p["link"]:
         out.append(f'<a href="{p["link"][1]}">{e(p["link"][0])}</a>')
     return out
 
 # ---------------------------------------------------------------- home
-def tile(p):
-    """A project with no pictures yet: what it is and what it does, in words, in a tile half the width."""
+def logo(p, cls="logo"):
+    """A project's own logo, or a plain square with its initial where it has none."""
+    if p["logo"]:
+        return f'<img class="{cls}" src="/assets/img/{p["logo"]}" alt="" width="80" height="80" loading="lazy" decoding="async">'
+    return f'<span class="{cls} mark" aria-hidden="true">{e(p["name"][0])}</span>'
+
+def card(p, i, first=False):
+    """One project on the home page: a short screenshot, its logo and name, one sentence, its years and state.
+    The whole card leads to the project's own page."""
     href = f'/work/{p["slug"]}'
-    feats = "\n".join(f'        <li><b>{e(t)}</b> {e(d)}</li>' for t, d in p["features"][:4])
-    return f"""    <article class="proj plain" id="{p["slug"]}" data-tags="{" ".join(p["tags"])}" data-r>
-      <h3><a href="{href}">{e(p["name"])}</a></h3>
-      <p class="lede">{e(p["lede"])}</p>
-      <ul class="does">
-{feats}
-      </ul>
-      <p class="chip">{e(p["state"])}</p>
-      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(", ".join(p["stack"][:5]))}</p>
-      <p class="go">{" ".join(links(p))}</p>
+    if p["thumb"]:
+        alts = dict((fr[0], fr[1]) for fr in p["frames"])
+        if p["shot"]:
+            alts[p["shot"][0]] = p["shot"][1]
+        pics = "".join(img(name, alts.get(name, p["name"]), lazy=not first) for name in p["thumb"])
+        kind = " phones" if len(p["thumb"]) > 1 else ""
+        shot = f'\n      <div class="shot{kind}">{pics}</div>'
+    elif p["logo"]:
+        shot = f'\n      <div class="shot none">{logo(p)}</div>'
+    else:
+        shot = ""
+    points = ""
+    if first:
+        points = '\n        <ul class="points">' + "".join(f"<li>{e(t)}</li>" for t, _ in p["features"][:4]) + "</ul>"
+    cls = "card" + (" lead" if first else "") + ("" if shot else " text")
+    live = " live" if "live" in p["tags"] else ""
+    return f"""    <article class="{cls}" id="{p["slug"]}" data-r style="--i:{i % 3}">{shot}
+      <div class="body">
+        <div class="name">{logo(p)}<h3><a href="{href}">{e(p["name"])}</a></h3></div>
+        <p class="lede">{e(p["lede"])}</p>{points}
+        <p class="foot"><span>{e(p["kind"])} · {when(p)}</span><span class="chip{live}">{e(p["state"])}</span></p>
+      </div>
     </article>"""
 
-def sheet(p, first):
-    """One project on the home page: its caption at the left, its frames (or what it does, in words) at the right."""
-    href = f'/work/{p["slug"]}'
-    cap = f"""    <div class="cap" data-r>
-      <h3><a href="{href}">{e(p["name"])}</a></h3>
-      <p class="lede">{e(p["lede"])}</p>
-      <p class="chip">{e(p["state"])}</p>
-      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(", ".join(p["stack"][:5]))}</p>
-      <p class="go">{" ".join(links(p))}</p>
-    </div>"""
-    cells = []
-    if p["big"]:
-        kind, src, poster, alt = p["big"]
-        if kind == "video":
-            w, h = size(poster)
-            media = (f'<video src="/assets/img/{src}" poster="/assets/img/{poster}" width="{w}" height="{h}" autoplay muted loop '
-                     f'playsinline preload="metadata" aria-label="{e(alt)}"></video>')
-        else:
-            media = img(src, alt, lazy=not first)
-        cells.append(f'      <a class="f big" href="{href}" data-r>{media}</a>')
-    for i, fr in enumerate(p["frames"]):
-        name, alt = fr[0], fr[1]
-        span = f" w{fr[2]}" if len(fr) > 2 else ""
-        late = " late" if i >= 4 else ""
-        cells.append(f'      <a class="f{span}{late}" href="{href}" data-r style="--i:{i % 4 + 1}">{img(name, alt)}</a>')
-    words = ""
-    if not p["big"]:
-        n = 4 if p.get("portrait") else 6
-        feats = "\n".join(f'        <li><b>{e(t)}</b> {e(d)}</li>' for t, d in p["features"][:n])
-        words = f'      <ul class="does" data-r>\n{feats}\n      </ul>'
-    kind = "tall" if p.get("portrait") else "full"
-    return f"""  <article class="proj {kind}" id="{p["slug"]}" data-tags="{" ".join(p["tags"])}">
-{cap}
-    <div class="frames">
-{chr(10).join(cells)}
-{words}
-    </div>
-  </article>"""
+def group(key, title, note, lead):
+    ps = in_group(key)
+    if not ps:
+        return ""
+    cards = "\n".join(card(p, i, first=lead and i == 0) for i, p in enumerate(ps))
+    n = len(ps)
+    return f"""<section class="work {key}" id="{key}" aria-labelledby="{key}-h">
+  <div class="rail">
+    <h2 id="{key}-h">{e(title)} <span class="count">{n} project{"" if n == 1 else "s"}</span></h2>
+    <p>{e(note)}</p>
+  </div>
+  <div class="cards">
+{cards}
+  </div>
+</section>
+"""
 
 def home():
     now = "\n".join(
         f'      <li><a href="/work/{slug}"><span><b>{e(name)}</b> {e(what)}</span><time datetime="{iso}">{e(day)}</time></a></li>'
         for iso, day, slug, name, what in NOW)
-    filters = "\n".join(
-        f'      <button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(label)}</button>'
-        for k, label in FILTERS)
-    shown = [p for p in WORK if p["frames"]]
-    sheets = "\n".join(sheet(p, i == 0) for i, p in enumerate(shown))
-    tiles = "\n".join(tile(p) for p in WORK if not p["frames"])
+    groups = "\n".join(group(key, title, note, key == "apps") for key, title, _, note in GROUPS)
     tools = "\n".join(
         f'''      <div class="group" data-r>
         <h3>{e(g)}</h3>
@@ -396,14 +544,15 @@ def home():
 {chr(10).join(f'          <li><span>{e(n)}</span><span class="val">{", ".join(f"""<a href="/work/{s}">{e(BY_SLUG[s]["name"])}</a>""" for s in used)}</span></li>' for n, used in rows)}
         </ul>
       </div>''' for g, rows in TOOLS)
+    total = len(WORK)
 
     return head("Waldre Roos · Software developer",
-                "South African software developer. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.",
+                f"South African software developer. Shifties, Seqwence and {number(total - 2)} more projects: what they do, how they are made, and what is being built now.",
                 "/") + top() + f"""<main id="main">
 <section class="band" aria-label="Introduction">
   <div class="say">
     <h1>Waldre Roos, South&nbsp;African software developer</h1>
-    <p>I design, build and run software end to end: the interface, the API, the installer and the servers under it. Seven projects are below, each with its real screens.</p>
+    <p>I design, build and run software end to end: the interface, the API, the installer and the servers under it. {number(total).capitalize()} projects are below; open any one for its screens and how it is made.</p>
   </div>
   <div class="now" id="now">
     <h2>Now</h2>
@@ -413,19 +562,7 @@ def home():
   </div>
 </section>
 
-<section class="work" id="work" aria-labelledby="work-h">
-  <div class="rail">
-    <h2 id="work-h">Work <span class="count">{len(WORK)} projects</span></h2>
-    <div class="filters" role="group" aria-label="Show">
-{filters}
-    </div>
-  </div>
-{sheets}
-  <div class="rest">
-{tiles}
-  </div>
-</section>
-
+{groups}
 <section class="about" id="about" aria-labelledby="about-h">
   <div class="side">
   <h2 id="about-h">About</h2>
@@ -451,9 +588,17 @@ def home():
 
 # ---------------------------------------------------------------- project pages
 def case(i, p):
-    nxt = WORK[(i + 1) % len(WORK)]
-    facts = [e(p["kind"]), p["year"], e(p["source"]), e(p["state"])]
-    out = links(p, case=False)
+    mates = in_group(p["group"])
+    nxt = mates[(mates.index(p) + 1) % len(mates)]
+    if nxt is p:
+        nxt = WORK[(i + 1) % len(WORK)]
+    facts = [e(p["kind"]), when(p), e(p["source"]), e(p["state"])]
+    out = links(p)
+    history = ""
+    if p["history"]:
+        rows = "\n".join(f'    <li><time>{e(y)}</time><span>{e(t)}</span></li>' for y, t in p["history"])
+        history = f'  <h2 data-r>History</h2>\n  <ol class="history" data-r>\n{rows}\n  </ol>\n'
+    group_title = next(title for key, title, _, _ in GROUPS if key == p["group"])
     shots = []
     if p["big"] and p["big"][0] == "video":
         kind, src, poster, alt = p["big"]
@@ -479,9 +624,10 @@ def case(i, p):
     prose = "\n".join(f"    <p>{e(t)}</p>" for t in p["prose"])
     stack = "".join(f"<li>{e(s)}</li>" for s in p["stack"])
     pic = lead_picture(p)
-    return head(f"{p['name']} · Waldre Roos", p["lede"], f"/work/{p['slug']}", f"/assets/img/{pic}" if pic and pic.endswith(".jpg") else None) + top("work") + f"""<main id="main">
+    return head(f"{p['name']} · Waldre Roos", p["lede"], f"/work/{p['slug']}", f"/assets/img/{pic}" if pic and pic.endswith(".jpg") else None) + top(p["group"]) + f"""<main id="main">
 <section class="case-head">
-  <h1>{e(p["name"])}</h1>
+  <p class="crumb"><a href="/#{p["group"]}">{e(group_title)}</a></p>
+  <h1>{logo(p)}{e(p["name"])}</h1>
   <p class="lede">{e(p["lede"])}</p>
   <p class="meta">{"<br>".join(facts)}</p>
   {f'<p class="go">{" ".join(out)}</p>' if out else ""}
@@ -496,8 +642,8 @@ def case(i, p):
 {prose}
     <ul class="stack" aria-label="Built with">{stack}</ul>
   </div>
-</section>
-{gallery}<a class="next" href="/work/{nxt['slug']}"><span>Next</span><strong>{e(nxt['name'])}</strong><span>{e(nxt['kind'])}, {nxt['year']}</span></a>
+{history}</section>
+{gallery}<a class="next" href="/work/{nxt['slug']}"><span>Next</span><strong>{e(nxt['name'])}</strong><span>{e(nxt['kind'])}, {when(nxt)}</span></a>
 </main>
 """ + foot()
 
@@ -521,7 +667,7 @@ def contact_page():
 def lost():
     return head("Not found · Waldre Roos", "This page doesn't exist.", "/404") + top() + f"""<main id="main" class="lost">
   <h1>Nothing at this address</h1>
-  <p>The page doesn't exist, or it moved. All seven projects are on the home page.</p>
+  <p>The page doesn't exist, or it moved. Every project is on the home page.</p>
   <p><a class="button" href="/">Go to the home page</a></p>
 </main>
 """ + foot()

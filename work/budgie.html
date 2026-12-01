@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budgie · Waldre Roos</title>
+<meta name="description" content="A personal budget built from your own bank statements: where the money went, what leaks away, and when each savings goal is reached.">
+<link rel="canonical" href="https://royalenite.github.io/work/budgie">
+<meta property="og:site_name" content="Waldre Roos">
+<meta property="og:title" content="Budgie · Waldre Roos">
+<meta property="og:description" content="A personal budget built from your own bank statements: where the money went, what leaks away, and when each savings goal is reached.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://royalenite.github.io/work/budgie">
+<meta property="og:image" content="https://royalenite.github.io/assets/img/budgie-overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="/">Waldre Roos</a>
+  <nav aria-label="Main">
+    <a href="/#apps">Apps</a>
+    <a href="/#pieces" aria-current="page">Portfolio</a>
+    <a href="/#earlier">Earlier</a>
+    <a href="/#about">About</a>
+    <a class="button" href="mailto:hello@waldre.co.za">Email me</a>
+  </nav>
+</header>
+<main id="main">
+<section class="case-head">
+  <p class="crumb"><a href="/#pieces">Portfolio pieces</a></p>
+  <h1><img class="logo" src="/assets/img/logo-budgie.svg" alt="" width="80" height="80" loading="lazy" decoding="async">Budgie</h1>
+  <p class="lede">A personal budget built from your own bank statements: where the money went, what leaks away, and when each savings goal is reached.</p>
+  <p class="meta">Budgeting app<br>2026 to now<br>Private<br>Private</p>
+  
+</section>
+<section class="shots" aria-label="The main screen">
+  <figure class="wide" data-r><img src="/assets/img/budgie-overview.jpg" alt="Overview of three pay cycles: what is left over, money in and spent, and the money leaks" width="1440" height="900"><figcaption>Overview of three pay cycles: what is left over, money in and spent, and the money leaks</figcaption></figure>
+</section>
+<section class="case-body">
+  <h2 data-r>What it does</h2>
+  <ul class="feat">
+    <li data-r style="--i:0"><b>Bank statement import</b><p>Drop in a bank&#x27;s CSV export; it is read in the browser, checked row by row against the bank&#x27;s running balance, and duplicates are skipped.</p></li>
+    <li data-r style="--i:1"><b>Automatic sorting</b><p>Every transaction gets a flow and a category from the bank&#x27;s wording, what it learned per merchant, your own rules, and transfers paired between your accounts.</p></li>
+    <li data-r style="--i:2"><b>Pay cycles and money leaks</b><p>Reports run from salary to salary, with spending by category, a money-flow chart, and fees, subscriptions and small frequent buys shown at their cost per year.</p></li>
+    <li data-r style="--i:0"><b>A budget from history</b><p>A monthly plan of income, fixed costs, allowances and saving; repeating payments are found and tracked as paid or not yet.</p></li>
+    <li data-r style="--i:1"><b>Goals, accounts and plans</b><p>Goals sit in savings accounts with their own interest; plans split a monthly amount between them and show when each goal is reached, up to three side by side.</p></li>
+    <li data-r style="--i:2"><b>People and shared costs</b><p>Tag a transaction as paid for someone, shared or paid back, and see who owes who.</p></li>
+  </ul>
+  <h2 data-r>How it is made</h2>
+  <div class="prose" data-r>
+    <p>The money logic is plain TypeScript with no I/O: statement parsers, the classifier, repeating-payment detection, pay cycles and a month-by-month projection in cents, each with tests beside it. Server actions only load rows, run those functions and save what changed.</p>
+    <p>It runs on Supabase. Every table carries its owner with a row-level rule, and foreign keys include the owner too, so a row cannot point at someone else&#x27;s data even through a bug.</p>
+    <ul class="stack" aria-label="Built with"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Tailwind</li><li>shadcn/ui</li><li>Recharts</li><li>Zod</li><li>Vitest</li></ul>
+  </div>
+</section>
+<section class="shots more" id="shots" aria-label="More screens">
+  <figure data-r><img src="/assets/img/budgie-money-flow.jpg" alt="Money flow: from salary, through needs and wants, to each category" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Money flow: from salary, through needs and wants, to each category</figcaption></figure>
+  <figure data-r><img src="/assets/img/budgie-budget.jpg" alt="Budget: what is left to plan, money in, and the debit orders it found" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Budget: what is left to plan, money in, and the debit orders it found</figcaption></figure>
+  <figure data-r><img src="/assets/img/budgie-transactions.jpg" alt="Transactions, sorted into flows and categories" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Transactions, sorted into flows and categories</figcaption></figure>
+  <figure data-r><img src="/assets/img/budgie-goals.jpg" alt="Goals, each with what it needs a month and when it is reached" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Goals, each with what it needs a month and when it is reached</figcaption></figure>
+  <figure data-r><img src="/assets/img/budgie-compare.jpg" alt="Compare: three savings plans side by side" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Compare: three savings plans side by side</figcaption></figure>
+  <figure data-r><img src="/assets/img/budgie-accounts.jpg" alt="Savings accounts, with interest and the goals inside each" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Savings accounts, with interest and the goals inside each</figcaption></figure>
+</section>
+<a class="next" href="/work/wiscare"><span>Next</span><strong>WisCare</strong><span>Pet care tracker, 2026 to now</span></a>
+</main>
+<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:hello@waldre.co.za">
+    <span class="big">Write to me</span>
+    <span class="addr">hello@waldre.co.za</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="https://github.com/RoyaleNite">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#apps">Current apps</a>
+    <a href="/#pieces">Portfolio pieces</a>
+    <a href="/#earlier">Earlier work</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© 2026 Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

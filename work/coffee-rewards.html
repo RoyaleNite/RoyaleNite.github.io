@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Rewards · Waldre Roos</title>
+<meta name="description" content="A loyalty app for a coffee shop: hold your till slip up to the phone, and the stamps add themselves. Buy five, the sixth is free.">
+<link rel="canonical" href="https://royalenite.github.io/work/coffee-rewards">
+<meta property="og:site_name" content="Waldre Roos">
+<meta property="og:title" content="Coffee Rewards · Waldre Roos">
+<meta property="og:description" content="A loyalty app for a coffee shop: hold your till slip up to the phone, and the stamps add themselves. Buy five, the sixth is free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://royalenite.github.io/work/coffee-rewards">
+<meta property="og:image" content="https://royalenite.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="/">Waldre Roos</a>
+  <nav aria-label="Main">
+    <a href="/#apps">Apps</a>
+    <a href="/#pieces" aria-current="page">Portfolio</a>
+    <a href="/#earlier">Earlier</a>
+    <a href="/#about">About</a>
+    <a class="button" href="mailto:hello@waldre.co.za">Email me</a>
+  </nav>
+</header>
+<main id="main">
+<section class="case-head">
+  <p class="crumb"><a href="/#pieces">Portfolio pieces</a></p>
+  <h1><span class="logo mark" aria-hidden="true">C</span>Coffee Rewards</h1>
+  <p class="lede">A loyalty app for a coffee shop: hold your till slip up to the phone, and the stamps add themselves. Buy five, the sixth is free.</p>
+  <p class="meta">Loyalty app<br>2026<br>Closed, made for one shop<br>Made for one shop</p>
+  
+</section>
+<section class="case-body">
+  <h2 data-r>What it does</h2>
+  <ul class="feat">
+    <li data-r style="--i:0"><b>Scan a till slip</b><p>The customer holds an ordinary slip up to the phone camera and the stamps are added, with a take-a-photo fallback.</p></li>
+    <li data-r style="--i:1"><b>A wallet of reward cards</b><p>One card per reward, such as buy five coffees or buy three muffins, filling up as slips are scanned.</p></li>
+    <li data-r style="--i:2"><b>A single-use code to claim</b><p>A full card shows one QR code; staff scan it at the counter and the customer&#x27;s screen turns to &quot;Enjoy!&quot;.</p></li>
+    <li data-r style="--i:0"><b>Tools for the counter</b><p>Staff find a customer by name, email or phone, redeem a reward, or scan a stack of slips for them.</p></li>
+    <li data-r style="--i:1"><b>Rewards the shop sets up</b><p>Each card has its own items that count and look-alikes that never do; new item names seen on slips are added with one tap.</p></li>
+    <li data-r style="--i:2"><b>Slip rules and a log</b><p>A slip must be a paid tax invoice from this shop, recent, with totals that add up. Every scan, refusal and redemption is logged.</p></li>
+  </ul>
+  <h2 data-r>How it is made</h2>
+  <div class="prose" data-r>
+    <p>The slip is read on the phone itself: Tesseract runs against the live camera, and a value only counts once two frames agree. The server then checks the text against the slip rules and reads the photo a second time with a vision model.</p>
+    <p>A slip is known by its order number and date under a unique index, and each claim is one atomic statement, so two phones cannot both win. Balances are never stored: they are stamps earned minus stamps spent. It all runs on Cloudflare Workers.</p>
+    <ul class="stack" aria-label="Built with"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Prisma</li><li>PostgreSQL</li><li>Tesseract.js</li><li>Cloudflare Workers</li><li>Workers AI</li><li>Vitest</li></ul>
+  </div>
+</section>
+<section class="shots more tall" id="shots" aria-label="More screens">
+  <figure data-r><img src="/assets/img/coffee-wallet.jpg" alt="The wallet: a coffee card with three of five stamps" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The wallet: a coffee card with three of five stamps</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-scan-live.jpg" alt="Scanning a slip: the items are found first, then the order number and time" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Scanning a slip: the items are found first, then the order number and time</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-scan-done.jpg" alt="Redeemed: two stamps added from one slip" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Redeemed: two stamps added from one slip</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-wallet-ready.jpg" alt="A full card, ready to claim" width="640" height="1385" loading="lazy" decoding="async"><figcaption>A full card, ready to claim</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-claim-qr.jpg" alt="The single-use code to show at the counter" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The single-use code to show at the counter</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-history.jpg" alt="History: every slip scanned and every free item" width="640" height="1385" loading="lazy" decoding="async"><figcaption>History: every slip scanned and every free item</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-admin-customers.jpg" alt="For staff: find a customer and see each card&#x27;s progress" width="640" height="900" loading="lazy" decoding="async"><figcaption>For staff: find a customer and see each card&#x27;s progress</figcaption></figure>
+  <figure data-r><img src="/assets/img/coffee-admin-rewards.jpg" alt="For staff: the reward cards, and new items seen on slips" width="640" height="900" loading="lazy" decoding="async"><figcaption>For staff: the reward cards, and new items seen on slips</figcaption></figure>
+</section>
+<a class="next" href="/work/budgie"><span>Next</span><strong>Budgie</strong><span>Budgeting app, 2026 to now</span></a>
+</main>
+<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:hello@waldre.co.za">
+    <span class="big">Write to me</span>
+    <span class="addr">hello@waldre.co.za</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="https://github.com/RoyaleNite">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#apps">Current apps</a>
+    <a href="/#pieces">Portfolio pieces</a>
+    <a href="/#earlier">Earlier work</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© 2026 Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

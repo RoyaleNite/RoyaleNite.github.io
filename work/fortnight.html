@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortnight · Waldre Roos</title>
+<meta name="description" content="A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.">
+<link rel="canonical" href="https://royalenite.github.io/work/fortnight">
+<meta property="og:site_name" content="Waldre Roos">
+<meta property="og:title" content="Fortnight · Waldre Roos">
+<meta property="og:description" content="A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://royalenite.github.io/work/fortnight">
+<meta property="og:image" content="https://royalenite.github.io/assets/img/fortnight-dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="/">Waldre Roos</a>
+  <nav aria-label="Main">
+    <a href="/#apps">Apps</a>
+    <a href="/#pieces" aria-current="page">Portfolio</a>
+    <a href="/#earlier">Earlier</a>
+    <a href="/#about">About</a>
+    <a class="button" href="mailto:hello@waldre.co.za">Email me</a>
+  </nav>
+</header>
+<main id="main">
+<section class="case-head">
+  <p class="crumb"><a href="/#pieces">Portfolio pieces</a></p>
+  <h1><span class="logo mark" aria-hidden="true">F</span>Fortnight</h1>
+  <p class="lede">A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.</p>
+  <p class="meta">Minecraft community site<br>2025 to now<br>Closed<br>Being built</p>
+  
+</section>
+<section class="shots" aria-label="The main screen">
+  <figure class="wide" data-r><img src="/assets/img/fortnight-dashboard.jpg" alt="The server dashboard: totals for the period and the reigning champion" width="1440" height="900"><figcaption>The server dashboard: totals for the period and the reigning champion</figcaption></figure>
+</section>
+<section class="case-body">
+  <h2 data-r>What it does</h2>
+  <ul class="feat">
+    <li data-r style="--i:0"><b>Player statistics</b><p>Each player&#x27;s totals (blocks, mobs, crafting, distance, playtime, biomes) are synced from the game server every few minutes.</p></li>
+    <li data-r style="--i:1"><b>Leaderboards over time</b><p>A weekly snapshot of every player gives weekly, monthly and all-time rankings in 14 categories, with charts of who moved up.</p></li>
+    <li data-r style="--i:2"><b>Live server status</b><p>Whether the server is up and how many are playing, read over RCON and pushed to every open page.</p></li>
+    <li data-r style="--i:0"><b>Link your account with a PIN</b><p>The site gives you a four-digit PIN; type /link and the PIN in the game, and your Minecraft account is tied to your profile.</p></li>
+    <li data-r style="--i:1"><b>Memories</b><p>Players upload screenshots with a title and a story; others like and comment, and everyone is notified of a new one.</p></li>
+    <li data-r style="--i:2"><b>A guided way to join</b><p>Five steps take a new player through installing Fabric, the server&#x27;s mods and resource pack, and adding the server.</p></li>
+  </ul>
+  <h2 data-r>How it is made</h2>
+  <div class="prose" data-r>
+    <p>The site treats its database as a cache of the game: totals only, synced on a schedule from the stats mod&#x27;s own database and the game&#x27;s stats files. A weekly job freezes a snapshot per player and works out ranks and changes ahead of time, so the boards and trend charts are plain lookups.</p>
+    <p>It is a React front end over a Django API, with Channels for the live status, Celery for the scheduled syncs, logins with JWT and optional two-step codes, and Jenkins building both halves in Docker.</p>
+    <ul class="stack" aria-label="Built with"><li>React 19</li><li>Tailwind</li><li>Ant Design</li><li>Recharts</li><li>Django</li><li>Django REST</li><li>Channels</li><li>Celery</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li><li>Jenkins</li></ul>
+  </div>
+</section>
+<section class="shots more" id="shots" aria-label="More screens">
+  <figure data-r><img src="/assets/img/fortnight-dashboard-champions.jpg" alt="Top champions: the first three in every category" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Top champions: the first three in every category</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-dashboard-trends.jpg" alt="Ranking trends over eight weeks, and the week&#x27;s podium" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Ranking trends over eight weeks, and the week&#x27;s podium</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-leaderboard.jpg" alt="Leaderboards by kills, playtime, mining, crafting and more" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Leaderboards by kills, playtime, mining, crafting and more</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-players.jpg" alt="Every linked player, with playtime, mobs and deaths" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Every linked player, with playtime, mobs and deaths</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-player-stats.jpg" alt="One player&#x27;s statistics on their profile" width="1440" height="900" loading="lazy" decoding="async"><figcaption>One player&#x27;s statistics on their profile</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-memories.jpg" alt="Memories: screenshots shared by the players" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Memories: screenshots shared by the players</figcaption></figure>
+</section>
+<a class="next" href="/work/coffee-rewards"><span>Next</span><strong>Coffee Rewards</strong><span>Loyalty app, 2026</span></a>
+</main>
+<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:hello@waldre.co.za">
+    <span class="big">Write to me</span>
+    <span class="addr">hello@waldre.co.za</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="https://github.com/RoyaleNite">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#apps">Current apps</a>
+    <a href="/#pieces">Portfolio pieces</a>
+    <a href="/#earlier">Earlier work</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© 2026 Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

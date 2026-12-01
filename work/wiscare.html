@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WisCare · Waldre Roos</title>
+<meta name="description" content="A phone app for looking after a pet with a long illness: food, medicines, weight and symptoms, with charts, alerts and a daily diary.">
+<link rel="canonical" href="https://royalenite.github.io/work/wiscare">
+<meta property="og:site_name" content="Waldre Roos">
+<meta property="og:title" content="WisCare · Waldre Roos">
+<meta property="og:description" content="A phone app for looking after a pet with a long illness: food, medicines, weight and symptoms, with charts, alerts and a daily diary.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://royalenite.github.io/work/wiscare">
+<meta property="og:image" content="https://royalenite.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="/">Waldre Roos</a>
+  <nav aria-label="Main">
+    <a href="/#apps">Apps</a>
+    <a href="/#pieces" aria-current="page">Portfolio</a>
+    <a href="/#earlier">Earlier</a>
+    <a href="/#about">About</a>
+    <a class="button" href="mailto:hello@waldre.co.za">Email me</a>
+  </nav>
+</header>
+<main id="main">
+<section class="case-head">
+  <p class="crumb"><a href="/#pieces">Portfolio pieces</a></p>
+  <h1><img class="logo" src="/assets/img/logo-wiscare.png" alt="" width="80" height="80" loading="lazy" decoding="async">WisCare</h1>
+  <p class="lede">A phone app for looking after a pet with a long illness: food, medicines, weight and symptoms, with charts, alerts and a daily diary.</p>
+  <p class="meta">Pet care tracker<br>2026 to now<br>Closed<br>In use</p>
+  
+</section>
+<section class="case-body">
+  <h2 data-r>What it does</h2>
+  <ul class="feat">
+    <li data-r style="--i:0"><b>Trackers you define</b><p>Nine kinds, from a yes or no to a tap-along breathing timer, each on its own period with targets, due times and extra details.</p></li>
+    <li data-r style="--i:1"><b>A Today screen that builds itself</b><p>What is overdue and still to do comes first, then quick-log cards, today&#x27;s numbers and alerts; done items fold away.</p></li>
+    <li data-r style="--i:2"><b>Fast, safe logging</b><p>One tap to log with Undo, the last details filled in, and a guard that warns when a medicine is logged too soon after the last dose.</p></li>
+    <li data-r style="--i:0"><b>Stats from blocks</b><p>Charts are put together from blocks, such as &quot;B within six hours after A&quot;, and shown as lines, bars, a calendar or a breakdown.</p></li>
+    <li data-r style="--i:1"><b>Alerts and reminders</b><p>Rules for a threshold, a change, something overdue or gone quiet show on Today and can be pushed to the phone.</p></li>
+    <li data-r style="--i:2"><b>Carers and export</b><p>A pet is shared by invite, every entry records who logged it, and one button exports everything with a PDF guide for the vet.</p></li>
+  </ul>
+  <h2 data-r>How it is made</h2>
+  <div class="prose" data-r>
+    <p>WisCare started for one cat with a rare illness, but nothing about a sick cat is written into it. Trackers, charts and alert rules are all data, and one shared engine works out periods, what is due, chart blocks and the daily summary from whatever has been set up.</p>
+    <p>One Node process runs it all: Express serves the API and hands every other request to Next.js, over a single SQLite file. Times are stored in UTC and days are worked out in the household&#x27;s own timezone.</p>
+    <ul class="stack" aria-label="Built with"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Express 5</li><li>SQLite</li><li>Drizzle</li><li>Tailwind</li><li>Recharts</li><li>Web Push</li><li>Vitest</li><li>Playwright</li></ul>
+  </div>
+</section>
+<section class="shots more tall" id="shots" aria-label="More screens">
+  <figure data-r><img src="/assets/img/wiscare-today.jpg" alt="Today: what has been done, what is due, and nothing urgent" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Today: what has been done, what is due, and nothing urgent</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-quick-log.jpg" alt="Quick-log cards: food and water in one tap" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Quick-log cards: food and water in one tap</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-stats.jpg" alt="Stats: the medicine streak, a three-day tummy watch, weight and appetite" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Stats: the medicine streak, a three-day tummy watch, weight and appetite</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-charts.jpg" alt="The weight trend and food per day" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The weight trend and food per day</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-insights.jpg" alt="Why she vomited, and a calendar of the days it happened" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Why she vomited, and a calendar of the days it happened</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-diary.jpg" alt="The diary: a summary of the day, then every entry" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The diary: a summary of the day, then every entry</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-tracker-setup.jpg" alt="Editing a tracker: a live preview and the kinds to choose from" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Editing a tracker: a live preview and the kinds to choose from</figcaption></figure>
+  <figure data-r><img src="/assets/img/wiscare-alerts.jpg" alt="Alerts and reminders, each with its rule and a switch" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Alerts and reminders, each with its rule and a switch</figcaption></figure>
+</section>
+<a class="next" href="/work/fortnight"><span>Next</span><strong>Fortnight</strong><span>Minecraft community site, 2025 to now</span></a>
+</main>
+<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:hello@waldre.co.za">
+    <span class="big">Write to me</span>
+    <span class="addr">hello@waldre.co.za</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="https://github.com/RoyaleNite">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#apps">Current apps</a>
+    <a href="/#pieces">Portfolio pieces</a>
+    <a href="/#earlier">Earlier work</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© 2026 Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
