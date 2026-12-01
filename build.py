@@ -460,7 +460,8 @@ def top(current=""):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    return f"""<header class="top">
+    return f"""<a class="strip" href="{KOFI}" rel="noopener" aria-label="My tools are free. Support me on Ko-fi">{HEART}<span class="wide">My tools are free. Support me on Ko-fi</span><span class="narrow">Support me on Ko-fi</span><svg class="arr" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<header class="top">
   <a class="who" href="/">Waldre Roos</a>
   <nav aria-label="Main">
     {chr(10).join("    " + nav(f"/#{key}", short, key) for key, _, short, _ in GROUPS if in_group(key)).strip()}
