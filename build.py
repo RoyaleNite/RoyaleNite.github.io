@@ -181,7 +181,15 @@ SHEET = dict(
                 ("seqwence-compare.jpg", "Compare: the edit beside the clips as they were shot", 2),
                 ("seqwence-timeline.jpg", "The timeline: a video track, an audio track and three clips", 2)],
     ),
-    fit=dict(tags=["live", "web"], state="In use"),
+    fit=dict(
+        tags=["live", "web"], state="In use",
+        shot=("fit-stats.jpg", "Stats: a year of training days on one grid, and gym time by week"),
+        big=("img", "fit-stats.jpg", None, "Stats: a year of training days on one grid, and gym time by week"),
+        frames=[("fit-weight.jpg", "Weight: the trend line and every entry"),
+                ("fit-log.jpg", "Log: start a session, or look back over recent visits"),
+                ("fit-goals.jpg", "Goals built from what you already do, for the week and the month"),
+                ("fit-catalogue.jpg", "The admin console's exercise catalogue, filed by muscle group")],
+    ),
     household=dict(tags=["live", "web"], state="In use at home"),
     entroonce=dict(
         tags=["live", "source"], state="Published 26 November 2026", portrait=True,
@@ -305,7 +313,7 @@ def foot():
     <a href="/#about">About</a>
     <a href="https://shifties.co.za">shifties.co.za</a>
   </nav>
-  <p class="legal">© {YEAR} Waldre Roos. Every screen on this site is the real product, showing demo data.</p>
+  <p class="legal">© {YEAR} Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
