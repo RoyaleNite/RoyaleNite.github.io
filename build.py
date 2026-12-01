@@ -453,6 +453,9 @@ def head(title, desc, path, image=None):
 <a class="skip" href="#main">Skip to content</a>
 """
 
+KOFI = "https://ko-fi.com/royalenite"
+HEART = '<svg class="heart" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.6-4.7-9.7-9.4C.8 8.1 2.9 4.5 6.6 4.5c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.7 0 5.8 3.6 4.3 7.1C19.6 16.3 12 21 12 21z"/></svg>'
+
 def top(current=""):
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
@@ -462,6 +465,7 @@ def top(current=""):
   <nav aria-label="Main">
     {chr(10).join("    " + nav(f"/#{key}", short, key) for key, _, short, _ in GROUPS if in_group(key)).strip()}
     {nav("/#about", "About", "about")}
+    <a class="button ghost" href="{KOFI}" rel="noopener" aria-label="Support my free tools on Ko-fi">{HEART}<span>Support</span></a>
     <a class="button" href="mailto:{EMAIL}">Email me</a>
   </nav>
 </header>
@@ -478,13 +482,17 @@ def foot():
     <span class="big">GitHub</span>
     <span class="addr">github.com/RoyaleNite</span>
   </a>
+  <a class="tile give" href="{KOFI}" rel="noopener">
+    <span class="big">Support my free tools</span>
+    <span class="addr">ko-fi.com/royalenite</span>
+    {HEART}
+  </a>
   <nav class="tile" aria-label="Footer">
     <a href="/#apps">Current apps</a>
     <a href="/#pieces">Portfolio pieces</a>
     <a href="/#earlier">Earlier work</a>
     <a href="/#about">About</a>
     <a href="https://shifties.co.za">shifties.co.za</a>
-    <a href="https://ko-fi.com/royalenite" rel="noopener">Support my free tools</a>
   </nav>
   <p class="legal">© {YEAR} Waldre Roos. Every screen on this site is the real product, showing made-up demo data.</p>
 </footer>
