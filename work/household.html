@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Household · Waldre Roos</title>
-<meta name="description" content="Shared shopping lists, a grocery price finder across South African retailers, a budget and a meal planner.">
+<meta name="description" content="Shared shopping lists, a grocery price finder across South African retailers, a budget, a meal planner and photo albums for one household.">
 <link rel="canonical" href="https://royalenite.github.io/work/household">
 <meta property="og:site_name" content="Waldre Roos">
 <meta property="og:title" content="Household · Waldre Roos">
-<meta property="og:description" content="Shared shopping lists, a grocery price finder across South African retailers, a budget and a meal planner.">
+<meta property="og:description" content="Shared shopping lists, a grocery price finder across South African retailers, a budget, a meal planner and photo albums for one household.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://royalenite.github.io/work/household">
 <meta property="og:image" content="https://royalenite.github.io/assets/social.png">
@@ -36,7 +36,7 @@
 <section class="case-head">
   <p class="crumb"><a href="/#apps">Current apps</a></p>
   <h1><img class="logo" src="/assets/img/logo-household.png" alt="" width="80" height="80" loading="lazy" decoding="async">Household</h1>
-  <p class="lede">Shared shopping lists, a grocery price finder across South African retailers, a budget and a meal planner.</p>
+  <p class="lede">Shared shopping lists, a grocery price finder across South African retailers, a budget, a meal planner and photo albums for one household.</p>
   <p class="meta">Home &amp; money app<br>2026 to now<br>Private, made for one household<br>In use at home</p>
   
 </section>
@@ -49,13 +49,28 @@
     <li data-r style="--i:0"><b>A budget</b><p>Expenses split per person and per period, with amounts that can be hidden.</p></li>
     <li data-r style="--i:1"><b>A meal planner</b><p>Meals and recipes scaled to the household, costed from live prices, and sent to the shopping list.</p></li>
     <li data-r style="--i:2"><b>Deploys that roll themselves back</b><p>Every release runs the tests and checks the live site; if anything fails, the old version is put back automatically.</p></li>
+    <li data-r style="--i:0"><b>A shared calendar</b><p>Events and meals on one calendar, with reminders per person and a morning summary sent as a push notification.</p></li>
+    <li data-r style="--i:1"><b>Photo albums</b><p>Albums with duplicate checks by content and by look, and a public gallery for the pictures marked public.</p></li>
   </ul>
   <h2 data-r>How it is made</h2>
   <div class="prose" data-r>
     <p>Household is a private app for one family, so there is nothing to sign up for. Its price finder is the interesting part: each shop has its own adapter, and the results are normalised so a 2 kg bag and two 1 kg bags compare fairly.</p>
-    <p>It is a Next.js app on SQLite, with Playwright driving a headless browser for the shops that need one, tests in Vitest, and a deploy script that snapshots the database first.</p>
+    <p>It is a Next.js app on SQLite, with Playwright driving one shared headless browser for the shops that need one: a warm page and a queue per shop, so a shop never sees more than one request at a time. Results stream in shop by shop, so the fastest is drawn first.</p>
+    <p>Tests are in Vitest against throwaway databases, and the deploy script snapshots the database first.</p>
     <ul class="stack" aria-label="Built with"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Ant Design</li><li>SQLite</li><li>Playwright</li><li>Vitest</li><li>PM2</li><li>nginx</li></ul>
   </div>
+</section>
+<section class="shots more tall" id="shots" aria-label="More screens">
+  <figure data-r><img src="/assets/img/household-home.jpg" alt="Home: every part of the app with one live line, such as tonight&#x27;s dinner or what is left this month" width="640" height="1035" loading="lazy" decoding="async"><figcaption>Home: every part of the app with one live line, such as tonight&#x27;s dinner or what is left this month</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-price-finder.jpg" alt="The price finder: one search for milk, answered by several shops" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The price finder: one search for milk, answered by several shops</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-specials.jpg" alt="Specials from the shops, with the price before and the saving" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Specials from the shops, with the price before and the saving</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-shopping-list-trolley.jpg" alt="A shopping list: your own items, and what is already in the trolley" width="640" height="1385" loading="lazy" decoding="async"><figcaption>A shopping list: your own items, and what is already in the trolley</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-budget.jpg" alt="The budget for a pay period: what is left together" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The budget for a pay period: what is left together</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-budget-who-pays.jpg" alt="Who pays: each shared expense split between two people" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Who pays: each shared expense split between two people</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-meal-planner.jpg" alt="The week: meals and events on one calendar" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The week: meals and events on one calendar</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-meals.jpg" alt="The recipe library" width="640" height="1385" loading="lazy" decoding="async"><figcaption>The recipe library</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-meal-prep.jpg" alt="Prep mode for a batch cook: gather, then cook" width="640" height="1385" loading="lazy" decoding="async"><figcaption>Prep mode for a batch cook: gather, then cook</figcaption></figure>
+  <figure data-r><img src="/assets/img/household-photo-album.jpg" alt="A photo album, with a switch to make each picture public" width="640" height="1385" loading="lazy" decoding="async"><figcaption>A photo album, with a switch to make each picture public</figcaption></figure>
 </section>
 <a class="next" href="/work/entroonce"><span>Next</span><strong>Entroonce</strong><span>Discord bot, 2018 to now</span></a>
 </main>

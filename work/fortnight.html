@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortnight · Waldre Roos</title>
-<meta name="description" content="A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.">
+<meta name="description" content="A website for a Minecraft survival world for friends: a piece of the world in 3D, a live feed, chat with the game, stats, shared screenshots and a guide to joining.">
 <link rel="canonical" href="https://royalenite.github.io/work/fortnight">
 <meta property="og:site_name" content="Waldre Roos">
 <meta property="og:title" content="Fortnight · Waldre Roos">
-<meta property="og:description" content="A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.">
+<meta property="og:description" content="A website for a Minecraft survival world for friends: a piece of the world in 3D, a live feed, chat with the game, stats, shared screenshots and a guide to joining.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://royalenite.github.io/work/fortnight">
-<meta property="og:image" content="https://royalenite.github.io/assets/img/fortnight-dashboard.jpg">
+<meta property="og:image" content="https://royalenite.github.io/assets/img/fortnight-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -35,38 +35,40 @@
 <main id="main">
 <section class="case-head">
   <p class="crumb"><a href="/#pieces">Portfolio pieces</a></p>
-  <h1><span class="logo mark" aria-hidden="true">F</span>Fortnight</h1>
-  <p class="lede">A website for one Minecraft server&#x27;s players: live status, stats, weekly leaderboards, shared screenshots and a guided way to join.</p>
-  <p class="meta">Minecraft community site<br>2025 to now<br>Closed<br>Being built</p>
+  <h1><img class="logo" src="/assets/img/logo-fortnight.svg" alt="" width="80" height="80" loading="lazy" decoding="async">Fortnight</h1>
+  <p class="lede">A website for a Minecraft survival world for friends: a piece of the world in 3D, a live feed, chat with the game, stats, shared screenshots and a guide to joining.</p>
+  <p class="meta">Minecraft community site<br>2025 to now<br>Closed<br>Being rebuilt</p>
   
 </section>
 <section class="shots" aria-label="The main screen">
-  <figure class="wide" data-r><img src="/assets/img/fortnight-dashboard.jpg" alt="The server dashboard: totals for the period and the reigning champion" width="1440" height="900"><figcaption>The server dashboard: totals for the period and the reigning champion</figcaption></figure>
+  <figure class="wide" data-r><img src="/assets/img/fortnight-home.jpg" alt="The home page: a real piece of the world in 3D, the days so far, and whether the server is up" width="1440" height="900"><figcaption>The home page: a real piece of the world in 3D, the days so far, and whether the server is up</figcaption></figure>
 </section>
 <section class="case-body">
   <h2 data-r>What it does</h2>
   <ul class="feat">
-    <li data-r style="--i:0"><b>Player statistics</b><p>Each player&#x27;s totals (blocks, mobs, crafting, distance, playtime, biomes) are synced from the game server every few minutes.</p></li>
-    <li data-r style="--i:1"><b>Leaderboards over time</b><p>A weekly snapshot of every player gives weekly, monthly and all-time rankings in 14 categories, with charts of who moved up.</p></li>
-    <li data-r style="--i:2"><b>Live server status</b><p>Whether the server is up and how many are playing, read over RCON and pushed to every open page.</p></li>
-    <li data-r style="--i:0"><b>Link your account with a PIN</b><p>The site gives you a four-digit PIN; type /link and the PIN in the game, and your Minecraft account is tied to your profile.</p></li>
-    <li data-r style="--i:1"><b>Memories</b><p>Players upload screenshots with a title and a story; others like and comment, and everyone is notified of a new one.</p></li>
-    <li data-r style="--i:2"><b>A guided way to join</b><p>Five steps take a new player through installing Fabric, the server&#x27;s mods and resource pack, and adding the server.</p></li>
+    <li data-r style="--i:0"><b>A piece of the world in 3D</b><p>The home page opens on a floating chunk you can drag, built from a 288-block slice of the server&#x27;s own map, with a flat picture where 3D is not available.</p></li>
+    <li data-r style="--i:1"><b>A live feed</b><p>One connection pushes the server&#x27;s status, who is online, joins, deaths and advancements to every page, and falls back to polling if it drops.</p></li>
+    <li data-r style="--i:2"><b>Chat with the game</b><p>Linked players read the in-game chat on the website and send messages that appear in the game.</p></li>
+    <li data-r style="--i:0"><b>Stats and leaderboards</b><p>All-time rankings on nine measures, weekly and monthly boards from Sunday snapshots, and a page per player with what they mined, killed, crafted and used most.</p></li>
+    <li data-r style="--i:1"><b>Memories</b><p>A shared gallery of screenshots, compressed in the browser, with likes and threaded comments.</p></li>
+    <li data-r style="--i:2"><b>Joining and linking</b><p>A guide per operating system with every mod in one download, and a one-time code typed in the game that links a player to their website account.</p></li>
   </ul>
   <h2 data-r>How it is made</h2>
   <div class="prose" data-r>
-    <p>The site treats its database as a cache of the game: totals only, synced on a schedule from the stats mod&#x27;s own database and the game&#x27;s stats files. A weekly job freezes a snapshot per player and works out ranks and changes ahead of time, so the boards and trend charts are plain lookups.</p>
-    <p>It is a React front end over a Django API, with Channels for the live status, Celery for the scheduled syncs, logins with JWT and optional two-step codes, and Jenkins building both halves in Docker.</p>
-    <ul class="stack" aria-label="Built with"><li>React 19</li><li>Tailwind</li><li>Ant Design</li><li>Recharts</li><li>Django</li><li>Django REST</li><li>Channels</li><li>Celery</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li><li>Jenkins</li></ul>
+    <p>The 3D world is not a model. One picture holds the colour of a 144 by 144 grid in its top half and the height in its bottom half, cut from the server&#x27;s own map, and every cell becomes one column of a single instanced mesh.</p>
+    <p>A small process follows the Minecraft server&#x27;s log and turns it into events, which go out over one WebSocket to three groups: everyone, linked players for chat, and staff. It is a React front end on Vite over a Django API, with Channels, Celery, logins with JWT and two-step codes, and Jenkins building both halves in Docker.</p>
+    <ul class="stack" aria-label="Built with"><li>React 19</li><li>Vite</li><li>Tailwind</li><li>three.js</li><li>TanStack Query</li><li>Django</li><li>Django REST</li><li>Channels</li><li>Celery</li><li>Redis</li><li>PostgreSQL</li><li>Docker</li><li>Jenkins</li></ul>
   </div>
 </section>
 <section class="shots more" id="shots" aria-label="More screens">
-  <figure data-r><img src="/assets/img/fortnight-dashboard-champions.jpg" alt="Top champions: the first three in every category" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Top champions: the first three in every category</figcaption></figure>
-  <figure data-r><img src="/assets/img/fortnight-dashboard-trends.jpg" alt="Ranking trends over eight weeks, and the week&#x27;s podium" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Ranking trends over eight weeks, and the week&#x27;s podium</figcaption></figure>
-  <figure data-r><img src="/assets/img/fortnight-leaderboard.jpg" alt="Leaderboards by kills, playtime, mining, crafting and more" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Leaderboards by kills, playtime, mining, crafting and more</figcaption></figure>
-  <figure data-r><img src="/assets/img/fortnight-players.jpg" alt="Every linked player, with playtime, mobs and deaths" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Every linked player, with playtime, mobs and deaths</figcaption></figure>
-  <figure data-r><img src="/assets/img/fortnight-player-stats.jpg" alt="One player&#x27;s statistics on their profile" width="1440" height="900" loading="lazy" decoding="async"><figcaption>One player&#x27;s statistics on their profile</figcaption></figure>
-  <figure data-r><img src="/assets/img/fortnight-memories.jpg" alt="Memories: screenshots shared by the players" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Memories: screenshots shared by the players</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-home-numbers.jpg" alt="The world in numbers: blocks mined and placed, deaths, kilometres on foot" width="1440" height="900" loading="lazy" decoding="async"><figcaption>The world in numbers: blocks mined and placed, deaths, kilometres on foot</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-live.jpg" alt="Live: what is happening in the world, and the chat with the game" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Live: what is happening in the world, and the chat with the game</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-stats.jpg" alt="Stats: every player ranked, by hours played and eight other measures" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Stats: every player ranked, by hours played and eight other measures</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-players.jpg" alt="Players: everyone who has set foot in the world" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Players: everyone who has set foot in the world</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-player.jpg" alt="One player&#x27;s page: totals, and what they mined, killed, crafted and used most" width="1440" height="900" loading="lazy" decoding="async"><figcaption>One player&#x27;s page: totals, and what they mined, killed, crafted and used most</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-memories.jpg" alt="Memories: screenshots worth keeping" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Memories: screenshots worth keeping</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-join.jpg" alt="The guide to joining, for your operating system" width="1440" height="900" loading="lazy" decoding="async"><figcaption>The guide to joining, for your operating system</figcaption></figure>
+  <figure data-r><img src="/assets/img/fortnight-profile.jpg" alt="Your own profile, with what your player is carrying" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Your own profile, with what your player is carrying</figcaption></figure>
 </section>
 <a class="next" href="/work/coffee-rewards"><span>Next</span><strong>Coffee Rewards</strong><span>Loyalty app, 2026</span></a>
 </main>
