@@ -27,8 +27,11 @@
   var where = function () {
     queued = false;
     if (bar) bar.classList.toggle('stuck', window.scrollY > 8);
-    var line = window.innerHeight * 0.35, current = null;
-    spots.forEach(function (s) { if (s.el.getBoundingClientRect().top <= line) current = s; });
+    var line = window.innerHeight * 0.35, current = null, best = -Infinity;
+    spots.forEach(function (s) {
+      var top = s.el.getBoundingClientRect().top;
+      if (top <= line && top > best) { best = top; current = s; }
+    });
     spots.forEach(function (s) { s.link.classList.toggle('here', s === current); });
   };
   window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(where); } }, { passive: true });
