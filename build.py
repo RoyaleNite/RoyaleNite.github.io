@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Writes the site's HTML from the content below. Run: python3 build.py
-The output (index.html, contact.html, 404.html, work/*.html) is committed and served as is by GitHub Pages."""
+"""Writes the site's HTML from the content below. Run: python3 build.py  (needs Pillow, to read picture sizes)
+The output (index.html, contact.html, 404.html, work/*.html, sitemap.xml, robots.txt) is committed and served
+as is by GitHub Pages."""
 from html import escape as e
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).parent
+SITE = "https://royalenite.github.io"
 EMAIL = "hello@waldre.co.za"
+GITHUB = "https://github.com/RoyaleNite"
 YEAR = 2026
 
 # ---------------------------------------------------------------- projects
@@ -146,8 +150,99 @@ WORK = [
     ),
 ]
 
+
+# What the home page adds to each project: the frames of its sheet (file, what it shows, columns it spans),
+# the one enlarged frame, the filters it answers to, and its state today.
+SHEET = dict(
+    shifties=dict(
+        tags=["live", "web"], state="In use, and still growing",
+        big=("video", "shifties-scatter.mp4", "shifties-scatter-poster.jpg",
+             "Shift Scatter switching between the timeline, the roster and the printable preview"),
+        frames=[("shifties-roster.jpg", "A week's staff roster made by Shift Scatter, with shift times and days off"),
+                ("shifties-dashboard.jpg", "The dashboard: team size, shifts this period and hours per day"),
+                ("shifties-control.jpg", "Control panel: today's staff, and who's on shift right now"),
+                ("shifties-budget.jpg", "Budgeting: the turnover target and the projection for the period"),
+                ("shifties-kiosk.jpg", "Kiosk mode on a shared tablet: the clock, rush hour and closing time"),
+                ("shifties-attendance.jpg", "Time & attendance: every clock-in, with anything unusual flagged"),
+                ("shifties-my-shifts.jpg", "My Shifts: one staff member's own week"),
+                ("shifties-define-shift.jpg", "Define Shift: painting shifts onto the week"),
+                ("shifties-permissions.jpg", "Permissions: who can do what, role by role"),
+                ("shifties-setup.jpg", "First-run setup: the business, its roles, people and shifts"),
+                ("shifties-school-grid.jpg", "Schools mode: the staffing grid, teachers by period"),
+                ("shifties-school-cover.jpg", "Schools mode: the printable cover sheet for a teacher who is off")],
+    ),
+    seqwence=dict(
+        tags=["live", "desktop", "source"], state="Public Beta since 30 November 2026",
+        big=("img", "seqwence-editor.jpg", None, "The Seqwence editor: library, monitor, timeline and effect controls"),
+        frames=[("seqwence-tracking.jpg", "Track & follow: the tracked object's box and path on the monitor"),
+                ("seqwence-track-box.jpg", "The tracked object's box and its path, close up"),
+                ("seqwence-effects.jpg", "Effect controls: tracked objects, smart light and camera shake"),
+                ("seqwence-monitor.jpg", "The sequence monitor with its transport and guides"),
+                ("seqwence-compare.jpg", "Compare: the edit beside the clips as they were shot", 2),
+                ("seqwence-timeline.jpg", "The timeline: a video track, an audio track and three clips", 2)],
+    ),
+    fit=dict(tags=["live", "web"], state="In use"),
+    household=dict(tags=["live", "web"], state="In use at home"),
+    entroonce=dict(
+        tags=["live", "source"], state="Published 26 November 2026", portrait=True,
+        frames=[("entroonce-start.jpg", "Entroonce's setup page at the start: paste the bot token"),
+                ("entroonce-done.jpg", "Entroonce's setup page, finished and ready")],
+    ),
+    clipstor=dict(tags=["desktop"], state="Finished"),
+    examprepper=dict(tags=["desktop", "source"], state="Unfinished, code open"),
+)
+for p in WORK:
+    p.update(SHEET[p["slug"]])
+    p.setdefault("frames", []); p.setdefault("big", None)
+
+FILTERS = [("all", "Everything"), ("live", "In use now"), ("web", "Web"), ("desktop", "Desktop"), ("source", "Source you can read")]
+
+# What is being worked on, newest first. Each line comes from that project's own history.
+NOW = [
+    ("2026-12-01", "1 Dec 2026", "seqwence", "Seqwence", "Two PCs editing one sequence keep both their work"),
+    ("2026-11-30", "30 Nov 2026", "seqwence", "Seqwence", "2.0.1-beta.2, the first public Beta"),
+    ("2026-11-26", "26 Nov 2026", "entroonce", "Entroonce", "Published, with an installer and a setup page"),
+    ("2026-11-12", "12 Nov 2026", "shifties", "Shifties", "Instant saves, and one Help button for every page"),
+    ("2026-11-11", "11 Nov 2026", "fit", "Fit", "Add exercises to a past session"),
+]
+
+# What I work with, and which of the projects above use it.
+TOOLS = [
+    ("Front end", [("React and TypeScript", ["shifties", "fit", "household"]), ("Next.js", ["fit", "household"]),
+                   ("Tailwind", ["shifties", "fit"]), ("WebGL", ["seqwence"])]),
+    ("Back end", [("Django, Celery and Redis", ["shifties"]), ("Node.js", ["seqwence", "fit", "household"]),
+                  ("Python", ["shifties", "entroonce"]), ("PostgreSQL", ["shifties"]),
+                  ("SQLite", ["fit", "household", "entroonce"])]),
+    ("Desktop and video", [("FFmpeg", ["seqwence", "clipstor"]), ("Electron", ["seqwence"]),
+                           ("C# and Windows Forms", ["clipstor", "examprepper"]), ("C++, an OpenFX host", ["seqwence"])]),
+    ("Running it", [("Docker", ["shifties", "entroonce"]), ("nginx on my own Linux servers", ["household"]),
+                    ("Playwright and Vitest", ["household"])]),
+]
+BY_SLUG = {p["slug"]: p for p in WORK}
+
+# ---------------------------------------------------------------- pictures
+_sizes = {}
+def size(name):
+    if name not in _sizes:
+        with Image.open(ROOT / "assets" / "img" / name) as im:
+            _sizes[name] = im.size
+    return _sizes[name]
+
+def img(name, alt, lazy=True, cls=""):
+    w, h = size(name)
+    return (f'<img src="/assets/img/{name}" alt="{e(alt)}" width="{w}" height="{h}"'
+            f'{" loading=" + chr(34) + "lazy" + chr(34) + " decoding=" + chr(34) + "async" + chr(34) if lazy else ""}'
+            f'{" class=" + chr(34) + cls + chr(34) if cls else ""}>')
+
+def lead_picture(p):
+    """The picture that stands for a project when it is shared, or None."""
+    if p["shot"]:
+        return p["shot"][0]
+    return None
+
 # ---------------------------------------------------------------- shared parts
-def head(title, desc, path):
+def head(title, desc, path, image=None):
+    image = image or "/assets/social.png"
     return f"""<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -155,260 +250,274 @@ def head(title, desc, path):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:site_name" content="Waldre Roos">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://royalenite.github.io{path}">
-<meta property="og:image" content="https://royalenite.github.io/assets/social.png">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#151412">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){{document.documentElement.classList.add('shown')}},2500)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 """
 
 def top(current=""):
-    def nav(href, label, key, cls=""):
+    def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
-        return f'<a href="{href}"{cur}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>{label}</a>'
+        return f'<a href="{href}"{cur}>{label}</a>'
     return f"""<header class="top">
-  <a class="monogram" href="/" aria-label="Waldre Roos, home">WR</a>
+  <a class="who" href="/">Waldre Roos</a>
   <nav aria-label="Main">
-    {nav("/#work", "Work", "work", "hide-s")}
-    {nav("/#about", "About", "about", "hide-s")}
-    {nav("/contact", "Contact", "contact")}
-    <a class="button" href="mailto:{EMAIL}?subject=A%20project">Start a project</a>
+    {nav("/#work", "Work", "work")}
+    {nav("/#now", "Now", "now")}
+    {nav("/#about", "About", "about")}
+    <a class="button" href="mailto:{EMAIL}">Email me</a>
   </nav>
 </header>
 """
 
-def foot(invite="Outgrown the spreadsheet?"):
-    return f"""<footer class="foot">
-  <div class="invite" data-reveal>
-    <p>{e(invite)}</p>
-    <a class="button dark" href="/contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+def foot():
+    return f"""<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:{EMAIL}">
+    <span class="big">Write to me</span>
+    <span class="addr">{EMAIL}</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="{GITHUB}">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <div class="tile">
+    <span class="big">Mbombela, South Africa</span>
+    <span class="addr" data-clock>South African Standard Time, UTC+2</span>
   </div>
-  <div class="links" data-reveal style="--i:1">
-    <a href="mailto:{EMAIL}">{EMAIL}</a>
-    <a href="https://github.com/RoyaleNite">GitHub</a>
-    <a href="https://shifties.co.za">Shifties</a>
-    <a href="/#work">All work</a>
-  </div>
-  <div class="legal">
-    <span>© {YEAR} Waldre Roos · Mbombela, South Africa</span>
-    <span>Set in Instrument Serif and Instrument Sans</span>
-  </div>
-  <p class="name" aria-hidden="true">Waldre Roos</p>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#work">Work</a>
+    <a href="/#now">Now</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© {YEAR} Waldre Roos. Every screen on this site is the real product, showing demo data.</p>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
 """
 
-def contact_block(heading_tag="h2"):
-    return f"""<section class="contact" id="contact" aria-labelledby="contact-h">
-  <div class="col">
-    <{heading_tag} class="prompt" id="contact-h" data-reveal>What does your business run on now?</{heading_tag}>
-    <p class="prompt-2" data-reveal>Tell me, and what it should do instead.</p>
-    <form data-mail action="mailto:{EMAIL}" method="post" enctype="text/plain" data-reveal style="--i:1">
-      <label class="sr-only" for="msg">Your message</label>
-      <textarea id="msg" name="message" rows="1" placeholder="We do the roster in Excel and…"></textarea>
-      <button type="submit" aria-label="Send by email">→</button>
-    </form>
-    <p class="next" data-reveal style="--i:2">Sending opens your email app with your message in it, addressed to me. I read and answer every one myself.</p>
-    <dl data-reveal style="--i:3">
-      <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-      <dt>Based in</dt><dd>Mbombela, South Africa</dd>
-      <dt>Code</dt><dd><a href="https://github.com/RoyaleNite">github.com/RoyaleNite</a></dd>
-    </dl>
-  </div>
-</section>
-"""
-
-def picture_or_card(p, cls="", lazy=True):
-    if p["shot"]:
-        src, alt = p["shot"]
-        return f'<img class="{cls}" src="/assets/img/{src}" alt="{e(alt)}" width="1600" height="1000"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
-    return f'<div class="typecard {p.get("colour", "c1")} {cls}" aria-hidden="true">{e(p["card"])}</div>'
+def links(p, case=True):
+    out = []
+    if case:
+        out.append(f'<a href="/work/{p["slug"]}">How it is made</a>')
+    if p["link"]:
+        out.append(f'<a href="{p["link"][1]}">{e(p["link"][0])}</a>')
+    return out
 
 # ---------------------------------------------------------------- home
-def home():
-    names = "\n".join(
-        f'      <li><a href="/work/{p["slug"]}">{picture_or_card(p, "pic")}<span class="n">{e(p["name"])}</span></a></li>'
-        for p in WORK)
-    frames = "\n".join(f"    {picture_or_card(p, lazy=False)}" for p in WORK)
-    choices = [
-        ("sheet", "A spreadsheet", "A system that does the sums for you.",
-         "The roster, the budget or the stock list moves out of a file only one person can open and into an app everyone signs in to, on their phone, with the same numbers for all.",
-         'In <a href="/work/shifties">Shifties</a>, Shift Scatter makes the whole week\'s roster within a wage budget, the job most restaurants do in Excel.',
-         "Moving off a spreadsheet", "Hi Waldre,\n\nWe run [what] in a spreadsheet at the moment. It would help if…\n"),
-        ("chat", "A WhatsApp group", "One place where the answer stays put.",
-         "Leave requests, swaps and \"who's on tomorrow?\" get asked once, answered once and kept, instead of scrolling back through a group chat.",
-         '<a href="/work/shifties">Shifties</a> handles leave requests with approval, and staff clock in on a shared tablet instead of messaging the manager.',
-         "Getting out of the WhatsApp group", "Hi Waldre,\n\nAt the moment we organise [what] in a WhatsApp group. It would help if…\n"),
-        ("paper", "A paper diary", "Bookings people can make themselves.",
-         "Customers book from a link at any hour, you see the day at a glance, and nothing is double-booked because the system already knows what's taken.",
-         '<a href="/work/shifties">Shifties</a> has a public booking page and a bookings screen for the team, next to the roster.',
-         "Bookings instead of a paper diary", "Hi Waldre,\n\nWe take bookings in a paper diary / by phone. It would help if…\n"),
-        ("almost", "Software that almost fits", "The missing part, built to fit.",
-         "Most businesses already pay for software that does nearly everything. I build the part around it: the import, the report, the price check, the job that runs every night.",
-         'The price finder in <a href="/work/household">Household</a> searches eight South African retailers at once and compares the same product across them.',
-         "The part our software doesn't do", "Hi Waldre,\n\nWe use [software], but it doesn't…\n"),
-    ]
-    btns = "\n".join(
-        f'      <li><button class="choice" type="button" data-key="{k}" aria-pressed="false" aria-controls="answer">{e(label)}</button></li>'
-        for k, label, *_ in choices)
-    panels = "\n".join(
-        f'''    <div class="panel" data-key="{k}" data-subject="{e(subj)}" data-body="{e(body)}">
-      <h3>{e(h)}</h3>
-      <p>{e(txt)}</p>
-      <p class="proof">{proof}</p>
-      <a class="button dark" href="mailto:{EMAIL}?subject={e(subj.replace(" ", "%20"))}">Email me about this <span class="arrow" aria-hidden="true">→</span></a>
-    </div>''' for k, label, h, txt, proof, subj, body in choices)
-
-    services = [
-        ("Build", [
-            ("var(--hl-1)", "Web applications that work properly on a phone, with logins, payments, email and admin screens", "React · Django"),
-            ("var(--hl-1)", "Booking, rostering and admin systems to replace the spreadsheet, the group chat and the diary", "Shifties"),
-            ("var(--hl-1)", "Automation and internal tools: price scrapers, reports, imports, exports and nightly jobs", "Node · Python"),
-            ("var(--hl-1)", "Windows desktop tools, mostly for video", "C# · FFmpeg"),
-        ]),
-        ("Run", [
-            ("var(--hl-2)", "Hosting on my own Linux servers", "nginx · Docker"),
-            ("var(--hl-2)", "Backups, updates and deploys that test themselves first", "Every release"),
-            ("var(--hl-2)", "Support: one person to call, who built it", "When it breaks"),
-        ]),
-        ("Stack", [
-            ("var(--hl-3)", "Front end", "React · Next.js · TypeScript · Tailwind"),
-            ("var(--hl-3)", "Back end", "Django · Celery · Node.js · PostgreSQL · SQLite"),
-            ("var(--hl-3)", "Payments", "Paystack"),
-        ]),
-    ]
-    svc = "\n".join(
-        f'''    <div class="group" data-reveal style="--i:{gi}">
-      <p>{g}</p>
-      <ul>
-{chr(10).join(f'        <li><span class="name"><span class="dot" style="background:{c}"></span><span>{e(n)}</span></span><span class="val">{e(v)}</span></li>' for c, n, v in rows)}
+def tile(p):
+    """A project with no pictures yet: what it is and what it does, in words, in a tile half the width."""
+    href = f'/work/{p["slug"]}'
+    feats = "\n".join(f'        <li><b>{e(t)}</b> {e(d)}</li>' for t, d in p["features"][:4])
+    return f"""    <article class="proj plain" id="{p["slug"]}" data-tags="{" ".join(p["tags"])}" data-r>
+      <h3><a href="{href}">{e(p["name"])}</a></h3>
+      <p class="lede">{e(p["lede"])}</p>
+      <ul class="does">
+{feats}
       </ul>
-    </div>''' for gi, (g, rows) in enumerate(services))
+      <p class="meta">{e(p["kind"])}, {p["year"]}. {e(p["state"])}.<br>{e(", ".join(p["stack"][:5]))}</p>
+      <p class="go">{" ".join(links(p))}</p>
+    </article>"""
 
-    return head("Waldre Roos · Software for small businesses",
-                "Freelance software developer in Mbombela, South Africa. I design, build and host the rostering, booking and admin software small businesses run on.", "/") + top() + f"""<main id="main">
-<section class="hero" aria-label="Introduction">
-  <h1><span class="line"><span data-line style="--i:0">Waldre</span></span><span class="line two"><span data-line style="--i:1">Roos</span></span></h1>
-  <p class="say" data-rise>I build the software small businesses actually run on.<a href="#work" class="link">See the work ↓</a></p>
-</section>
+def sheet(p, first):
+    """One project on the home page: its caption at the left, its frames (or what it does, in words) at the right."""
+    href = f'/work/{p["slug"]}'
+    cap = f"""    <div class="cap" data-r>
+      <h3><a href="{href}">{e(p["name"])}</a></h3>
+      <p class="lede">{e(p["lede"])}</p>
+      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(p["state"])}</p>
+      <p class="meta">{e(", ".join(p["stack"][:5]))}</p>
+      <p class="go">{" ".join(links(p))}</p>
+    </div>"""
+    cells = []
+    if p["big"]:
+        kind, src, poster, alt = p["big"]
+        if kind == "video":
+            w, h = size(poster)
+            media = (f'<video src="/assets/img/{src}" poster="/assets/img/{poster}" width="{w}" height="{h}" autoplay muted loop '
+                     f'playsinline preload="metadata" aria-label="{e(alt)}"></video>')
+        else:
+            media = img(src, alt, lazy=not first)
+        cells.append(f'      <a class="f big" href="{href}" data-r>{media}</a>')
+    for i, fr in enumerate(p["frames"]):
+        name, alt = fr[0], fr[1]
+        span = f" w{fr[2]}" if len(fr) > 2 else ""
+        late = " late" if i >= 4 else ""
+        cells.append(f'      <a class="f{span}{late}" href="{href}" data-r style="--i:{i % 4 + 1}">{img(name, alt)}</a>')
+    words = ""
+    if not p["big"]:
+        n = 4 if p.get("portrait") else 6
+        feats = "\n".join(f'        <li><b>{e(t)}</b> {e(d)}</li>' for t, d in p["features"][:n])
+        words = f'      <ul class="does" data-r>\n{feats}\n      </ul>'
+    kind = "tall" if p.get("portrait") else "full"
+    return f"""  <article class="proj {kind}" id="{p["slug"]}" data-tags="{" ".join(p["tags"])}">
+{cap}
+    <div class="frames">
+{chr(10).join(cells)}
+{words}
+    </div>
+  </article>"""
 
-<section class="now" aria-labelledby="now-h">
-  <h2 id="now-h" data-reveal>What runs your business today?</h2>
-  <ul class="choices" role="list" data-reveal style="--i:1">
-{btns}
-  </ul>
-  <div class="answer" id="answer" aria-live="polite" data-reveal style="--i:2">
-{panels}
+def home():
+    now = "\n".join(
+        f'      <li><a href="/work/{slug}"><span><b>{e(name)}</b> {e(what)}</span><time datetime="{iso}">{e(day)}</time></a></li>'
+        for iso, day, slug, name, what in NOW)
+    filters = "\n".join(
+        f'      <button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(label)}</button>'
+        for k, label in FILTERS)
+    shown = [p for p in WORK if p["frames"]]
+    sheets = "\n".join(sheet(p, i == 0) for i, p in enumerate(shown))
+    tiles = "\n".join(tile(p) for p in WORK if not p["frames"])
+    tools = "\n".join(
+        f'''      <div class="group" data-r>
+        <h3>{e(g)}</h3>
+        <ul>
+{chr(10).join(f'          <li><span>{e(n)}</span><span class="val">{", ".join(f"""<a href="/work/{s}">{e(BY_SLUG[s]["name"])}</a>""" for s in used)}</span></li>' for n, used in rows)}
+        </ul>
+      </div>''' for g, rows in TOOLS)
+
+    return head("Waldre Roos · Software developer",
+                "Software developer in Mbombela, South Africa. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.",
+                "/") + top() + f"""<main id="main">
+<section class="band" aria-label="Introduction">
+  <div class="say">
+    <h1>Waldre Roos, software developer</h1>
+    <p>I design, build and run software end to end: the interface, the API, the installer and the servers under it. Seven projects are below, each with its real screens.</p>
+  </div>
+  <div class="now" id="now">
+    <h2>Now</h2>
+    <ul>
+{now}
+    </ul>
   </div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
-  <h2 id="work-h" data-reveal>Selected work</h2>
-  <ul class="names" data-reveal style="--i:1">
-{names}
-  </ul>
-  <div class="frame" aria-hidden="true">
-{frames}
+  <div class="rail">
+    <h2 id="work-h">Work</h2>
+    <div class="filters" role="group" aria-label="Show">
+{filters}
+    </div>
+  </div>
+{sheets}
+  <div class="rest">
+{tiles}
   </div>
 </section>
-
-<figure class="band">
-  <video src="/assets/img/shifties-scatter.mp4" poster="/assets/img/shifties-scatter-poster.jpg" width="1600" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="Shifties: Shift Scatter switching between the timeline, the roster and the printable preview"></video>
-  <figcaption>Shifties: a week's roster, made by Shift Scatter</figcaption>
-</figure>
 
 <section class="about" id="about" aria-label="About">
-  <div class="story" data-reveal>
-    <p><strong>I'm Waldre Roos,</strong> a freelance software developer in <mark class="hl a">Mbombela, South Africa</mark>. I make the software a <mark class="hl b">small business</mark> uses every day: the roster, the bookings, the leave forms, the price list, and the report someone used to put together by hand every Friday.</p>
-    <p>I design it, build it and then <mark class="hl c">host it on my own servers</mark>, so when something needs to change there is one person to call, and that person built it. <mark class="hl a">Shifties</mark>, my rostering and clock-in product, runs restaurants, guest houses and schools and is <mark class="hl b">billed monthly in rand</mark>.</p>
-    <p>Everything is made for the <mark class="hl c">phone in your pocket</mark> first, because that is where your staff will use it. <a class="hl" href="/contact">Tell me what yours runs on.</a></p>
+  <dl class="facts" data-r>
+    <dt>Based in</dt><dd>Mbombela, South Africa</dd>
+    <dt>Code</dt><dd><a href="{GITHUB}">github.com/RoyaleNite</a></dd>
+    <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+  </dl>
+  <div class="story" data-r>
+    <p><strong>I'm Waldre Roos, a software developer in Mbombela, South Africa.</strong> I build the whole of a product, from its screens to the servers it runs on. <a href="/work/shifties">Shifties</a>, my rostering product, is used by restaurants, guest houses and schools. <a href="/work/seqwence">Seqwence</a>, my video editor, went into public Beta in November 2026.</p>
+    <p>Most of it is React and TypeScript in front of Django or Node, on Linux servers I run myself, with deploys that test themselves before they go live. On the desktop it is Electron, C# and a great deal of FFmpeg.</p>
   </div>
 </section>
 
-<section class="services" aria-labelledby="svc-h">
+<section class="tools" aria-labelledby="tools-h">
   <div class="col">
-    <h2 id="svc-h" data-reveal>What I do</h2>
-{svc}
+    <h2 id="tools-h" data-r>What I work with</h2>
+{tools}
   </div>
 </section>
-
-{contact_block()}
 </main>
 """ + foot()
 
-# ---------------------------------------------------------------- case studies
+# ---------------------------------------------------------------- project pages
 def case(i, p):
     nxt = WORK[(i + 1) % len(WORK)]
-    words = p["name"]
-    bits = [e(p["kind"]), p["year"], e(p["source"])]
-    if p["link"]:
-        bits.append(f'<a href="{p["link"][1]}">{e(p["link"][0])}</a>')
-    facts = " · ".join(bits)
-    if p["shot"]:
-        src, alt = p["shot"]
-        visual = f'<figure class="case-shot" data-reveal><img src="/assets/img/{src}" alt="{e(alt)}" width="1600" height="1000"></figure>'
-    else:
-        visual = f'<div class="case-type typecard {p.get("colour", "c1")}" data-reveal><span>{e(p["card"])}</span></div>'
-    feats = "\n".join(f'      <li data-reveal style="--i:{j}"><b>{e(t)}</b><p>{e(d)}</p></li>' for j, (t, d) in enumerate(p["features"]))
-    prose = "\n".join(f"      <p>{e(t)}</p>" for t in p["prose"])
+    facts = [e(p["kind"]), p["year"], e(p["source"]), e(p["state"])]
+    out = links(p, case=False)
+    shots = []
+    if p["big"] and p["big"][0] == "video":
+        kind, src, poster, alt = p["big"]
+        w, h = size(poster)
+        shots.append(f'  <figure class="wide" data-r><video src="/assets/img/{src}" poster="/assets/img/{poster}" width="{w}" height="{h}" autoplay muted loop playsinline preload="metadata" aria-label="{e(alt)}"></video><figcaption>{e(alt)}</figcaption></figure>')
+    elif p["shot"]:
+        shots.append(f'  <figure class="wide" data-r>{img(p["shot"][0], p["shot"][1], lazy=False)}<figcaption>{e(p["shot"][1])}</figcaption></figure>')
+    seen = {p["shot"][0]} if (p["shot"] and not (p["big"] and p["big"][0] == "video")) else set()
+    if p.get("portrait"):
+        shots = []
+        seen = set()
+    for fr in p["frames"]:
+        if fr[0] in seen:
+            continue
+        shots.append(f'  <figure data-r>{img(fr[0], fr[1])}<figcaption>{e(fr[1])}</figcaption></figure>')
+    tall = " tall" if p.get("portrait") else ""
+    lead = ""
+    if shots and not tall:
+        lead = f'<section class="shots" aria-label="The main screen">\n{shots[0]}\n</section>\n'
+        shots = shots[1:]
+    gallery = f'<section class="shots more{tall}" id="shots" aria-label="More screens">\n{chr(10).join(shots)}\n</section>\n' if shots else ""
+    feats = "\n".join(f'    <li data-r style="--i:{j % 3}"><b>{e(t)}</b><p>{e(d)}</p></li>' for j, (t, d) in enumerate(p["features"]))
+    prose = "\n".join(f"    <p>{e(t)}</p>" for t in p["prose"])
     stack = "".join(f"<li>{e(s)}</li>" for s in p["stack"])
-    gallery = ""
-    if p["gallery"]:
-        figs = "\n".join(f'  <figure data-reveal><img src="/assets/img/{s}" alt="{e(a)}" width="1600" height="1000" loading="lazy"><figcaption>{e(a)}</figcaption></figure>' for s, a in p["gallery"])
-        gallery = f'<section class="gallery" aria-label="More screens">\n{figs}\n</section>\n'
-    return head(f"{p['name']} · Waldre Roos", p["lede"], f"/work/{p['slug']}") + top("work") + f"""<main id="main">
+    pic = lead_picture(p)
+    return head(f"{p['name']} · Waldre Roos", p["lede"], f"/work/{p['slug']}", f"/assets/img/{pic}" if pic and pic.endswith(".jpg") else None) + top("work") + f"""<main id="main">
 <section class="case-head">
-  <h1><span class="line"><span data-line>{e(words)}</span></span></h1>
-  <p class="lede" data-rise>{e(p["lede"])}</p>
-  <p class="facts" data-rise style="--i:1">{facts}</p>
+  <h1>{e(p["name"])}</h1>
+  <p class="lede">{e(p["lede"])}</p>
+  <p class="meta">{"<br>".join(facts)}</p>
+  {f'<p class="go">{" ".join(out)}</p>' if out else ""}
 </section>
-{visual}
-<section class="case-body">
-  <h2 data-reveal>What it does</h2>
+{lead}<section class="case-body">
+  <h2 data-r>What it does</h2>
   <ul class="feat">
 {feats}
   </ul>
-  <h2 data-reveal>How it's made</h2>
-  <div class="prose" data-reveal>
+  <h2 data-r>How it is made</h2>
+  <div class="prose" data-r>
 {prose}
+    <ul class="stack" aria-label="Built with">{stack}</ul>
   </div>
-  <ul class="stack" aria-label="Built with" data-reveal>{stack}</ul>
 </section>
-{gallery}<a class="next-case" href="/work/{nxt['slug']}"><strong>Next: {e(nxt['name'])} →</strong></a>
+{gallery}<a class="next" href="/work/{nxt['slug']}"><span>Next</span><strong>{e(nxt['name'])}</strong><span>{e(nxt['kind'])}, {nxt['year']}</span></a>
 </main>
 """ + foot()
 
 def contact_page():
-    return head("Contact · Waldre Roos", "Start a project with Waldre Roos, a freelance software developer in Mbombela, South Africa.", "/contact") + top("contact") + f"""<main id="main">
-<section class="case-head">
-  <h1><span class="line"><span data-line>Start a project</span></span></h1>
-  <p class="lede" data-rise>Tell me what your business runs on now and what gets in the way. You'll get a plain answer about whether I can help, and how.</p>
-</section>
-{contact_block("h2")}
-</main>
-""" + foot("Rather see the work first?")
-
-def lost():
-    return head("Not found · Waldre Roos", "This page doesn't exist.", "/404") + top() + f"""<main id="main" class="lost">
-  <h1>Not here.</h1>
-  <p>That page doesn't exist, or it moved. The work and the contact details are on the home page.</p>
-  <p><a class="button" href="/">Go to the home page</a></p>
-</main>
-<script src="/assets/site.js" defer></script>
+    return f"""<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Waldre Roos</title>
+<meta http-equiv="refresh" content="0; url=/#contact">
+<link rel="canonical" href="{SITE}/">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p><a href="/#contact">Contact details are at the foot of the home page.</a></p>
 </body>
 </html>
 """
+
+def lost():
+    return head("Not found · Waldre Roos", "This page doesn't exist.", "/404") + top() + f"""<main id="main" class="lost">
+  <h1>Nothing at this address</h1>
+  <p>The page doesn't exist, or it moved. All seven projects are on the home page.</p>
+  <p><a class="button" href="/">Go to the home page</a></p>
+</main>
+""" + foot()
 
 if __name__ == "__main__":
     (ROOT / "work").mkdir(exist_ok=True)
@@ -417,4 +526,9 @@ if __name__ == "__main__":
     (ROOT / "404.html").write_text(lost())
     for i, p in enumerate(WORK):
         (ROOT / "work" / f"{p['slug']}.html").write_text(case(i, p))
-    print("wrote", 3 + len(WORK), "pages")
+    paths = ["/"] + [f"/work/{p['slug']}" for p in WORK]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in paths) + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print("wrote", 3 + len(WORK), "pages, sitemap.xml and robots.txt")

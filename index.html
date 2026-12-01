@@ -3,186 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waldre Roos · Software for small businesses</title>
-<meta name="description" content="Freelance software developer in Mbombela, South Africa. I design, build and host the rostering, booking and admin software small businesses run on.">
-<meta property="og:title" content="Waldre Roos · Software for small businesses">
-<meta property="og:description" content="Freelance software developer in Mbombela, South Africa. I design, build and host the rostering, booking and admin software small businesses run on.">
+<title>Waldre Roos · Software developer</title>
+<meta name="description" content="Software developer in Mbombela, South Africa. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.">
+<link rel="canonical" href="https://royalenite.github.io/">
+<meta property="og:site_name" content="Waldre Roos">
+<meta property="og:title" content="Waldre Roos · Software developer">
+<meta property="og:description" content="Software developer in Mbombela, South Africa. Shifties, Seqwence and five more projects: what they do, how they are made, and what is being built now.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://royalenite.github.io/">
 <meta property="og:image" content="https://royalenite.github.io/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#151412">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="monogram" href="/" aria-label="Waldre Roos, home">WR</a>
+  <a class="who" href="/">Waldre Roos</a>
   <nav aria-label="Main">
-    <a href="/#work" class="hide-s">Work</a>
-    <a href="/#about" class="hide-s">About</a>
-    <a href="/contact">Contact</a>
-    <a class="button" href="mailto:hello@waldre.co.za?subject=A%20project">Start a project</a>
+    <a href="/#work">Work</a>
+    <a href="/#now">Now</a>
+    <a href="/#about">About</a>
+    <a class="button" href="mailto:hello@waldre.co.za">Email me</a>
   </nav>
 </header>
 <main id="main">
-<section class="hero" aria-label="Introduction">
-  <h1><span class="line"><span data-line style="--i:0">Waldre</span></span><span class="line two"><span data-line style="--i:1">Roos</span></span></h1>
-  <p class="say" data-rise>I build the software small businesses actually run on.<a href="#work" class="link">See the work ↓</a></p>
-</section>
-
-<section class="now" aria-labelledby="now-h">
-  <h2 id="now-h" data-reveal>What runs your business today?</h2>
-  <ul class="choices" role="list" data-reveal style="--i:1">
-      <li><button class="choice" type="button" data-key="sheet" aria-pressed="false" aria-controls="answer">A spreadsheet</button></li>
-      <li><button class="choice" type="button" data-key="chat" aria-pressed="false" aria-controls="answer">A WhatsApp group</button></li>
-      <li><button class="choice" type="button" data-key="paper" aria-pressed="false" aria-controls="answer">A paper diary</button></li>
-      <li><button class="choice" type="button" data-key="almost" aria-pressed="false" aria-controls="answer">Software that almost fits</button></li>
-  </ul>
-  <div class="answer" id="answer" aria-live="polite" data-reveal style="--i:2">
-    <div class="panel" data-key="sheet" data-subject="Moving off a spreadsheet" data-body="Hi Waldre,
-
-We run [what] in a spreadsheet at the moment. It would help if…
-">
-      <h3>A system that does the sums for you.</h3>
-      <p>The roster, the budget or the stock list moves out of a file only one person can open and into an app everyone signs in to, on their phone, with the same numbers for all.</p>
-      <p class="proof">In <a href="/work/shifties">Shifties</a>, Shift Scatter makes the whole week's roster within a wage budget, the job most restaurants do in Excel.</p>
-      <a class="button dark" href="mailto:hello@waldre.co.za?subject=Moving%20off%20a%20spreadsheet">Email me about this <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <div class="panel" data-key="chat" data-subject="Getting out of the WhatsApp group" data-body="Hi Waldre,
-
-At the moment we organise [what] in a WhatsApp group. It would help if…
-">
-      <h3>One place where the answer stays put.</h3>
-      <p>Leave requests, swaps and &quot;who&#x27;s on tomorrow?&quot; get asked once, answered once and kept, instead of scrolling back through a group chat.</p>
-      <p class="proof"><a href="/work/shifties">Shifties</a> handles leave requests with approval, and staff clock in on a shared tablet instead of messaging the manager.</p>
-      <a class="button dark" href="mailto:hello@waldre.co.za?subject=Getting%20out%20of%20the%20WhatsApp%20group">Email me about this <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <div class="panel" data-key="paper" data-subject="Bookings instead of a paper diary" data-body="Hi Waldre,
-
-We take bookings in a paper diary / by phone. It would help if…
-">
-      <h3>Bookings people can make themselves.</h3>
-      <p>Customers book from a link at any hour, you see the day at a glance, and nothing is double-booked because the system already knows what&#x27;s taken.</p>
-      <p class="proof"><a href="/work/shifties">Shifties</a> has a public booking page and a bookings screen for the team, next to the roster.</p>
-      <a class="button dark" href="mailto:hello@waldre.co.za?subject=Bookings%20instead%20of%20a%20paper%20diary">Email me about this <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-    <div class="panel" data-key="almost" data-subject="The part our software doesn&#x27;t do" data-body="Hi Waldre,
-
-We use [software], but it doesn&#x27;t…
-">
-      <h3>The missing part, built to fit.</h3>
-      <p>Most businesses already pay for software that does nearly everything. I build the part around it: the import, the report, the price check, the job that runs every night.</p>
-      <p class="proof">The price finder in <a href="/work/household">Household</a> searches eight South African retailers at once and compares the same product across them.</p>
-      <a class="button dark" href="mailto:hello@waldre.co.za?subject=The%20part%20our%20software%20doesn&#x27;t%20do">Email me about this <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
+<section class="band" aria-label="Introduction">
+  <div class="say">
+    <h1>Waldre Roos, software developer</h1>
+    <p>I design, build and run software end to end: the interface, the API, the installer and the servers under it. Seven projects are below, each with its real screens.</p>
+  </div>
+  <div class="now" id="now">
+    <h2>Now</h2>
+    <ul>
+      <li><a href="/work/seqwence"><span><b>Seqwence</b> Two PCs editing one sequence keep both their work</span><time datetime="2026-12-01">1 Dec 2026</time></a></li>
+      <li><a href="/work/seqwence"><span><b>Seqwence</b> 2.0.1-beta.2, the first public Beta</span><time datetime="2026-11-30">30 Nov 2026</time></a></li>
+      <li><a href="/work/entroonce"><span><b>Entroonce</b> Published, with an installer and a setup page</span><time datetime="2026-11-26">26 Nov 2026</time></a></li>
+      <li><a href="/work/shifties"><span><b>Shifties</b> Instant saves, and one Help button for every page</span><time datetime="2026-11-12">12 Nov 2026</time></a></li>
+      <li><a href="/work/fit"><span><b>Fit</b> Add exercises to a past session</span><time datetime="2026-11-11">11 Nov 2026</time></a></li>
+    </ul>
   </div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
-  <h2 id="work-h" data-reveal>Selected work</h2>
-  <ul class="names" data-reveal style="--i:1">
-      <li><a href="/work/shifties"><img class="pic" src="/assets/img/shifties-roster.jpg" alt="A week&#x27;s staff roster made by Shift Scatter, with shift times and days off" width="1600" height="1000" loading="lazy"><span class="n">Shifties</span></a></li>
-      <li><a href="/work/seqwence"><img class="pic" src="/assets/img/seqwence-editor.jpg" alt="The Seqwence editor: library, monitor, timeline and effect controls" width="1600" height="1000" loading="lazy"><span class="n">Seqwence</span></a></li>
-      <li><a href="/work/fit"><div class="typecard c2 pic" aria-hidden="true">A year of training, one square a day.</div><span class="n">Fit</span></a></li>
-      <li><a href="/work/household"><div class="typecard c3 pic" aria-hidden="true">One search, every shop&#x27;s price.</div><span class="n">Household</span></a></li>
-      <li><a href="/work/entroonce"><img class="pic" src="/assets/img/entroonce-setup.png" alt="Entroonce&#x27;s setup page, finished and ready" width="1600" height="1000" loading="lazy"><span class="n">Entroonce</span></a></li>
-      <li><a href="/work/clipstor"><div class="typecard c1 pic" aria-hidden="true">A folder of clips, sorted by game and date.</div><span class="n">Clipstor</span></a></li>
-      <li><a href="/work/examprepper"><div class="typecard c4 pic" aria-hidden="true">Five kinds of question, one practice exam.</div><span class="n">ExamPrepper</span></a></li>
-  </ul>
-  <div class="frame" aria-hidden="true">
-    <img class="" src="/assets/img/shifties-roster.jpg" alt="A week&#x27;s staff roster made by Shift Scatter, with shift times and days off" width="1600" height="1000">
-    <img class="" src="/assets/img/seqwence-editor.jpg" alt="The Seqwence editor: library, monitor, timeline and effect controls" width="1600" height="1000">
-    <div class="typecard c2 " aria-hidden="true">A year of training, one square a day.</div>
-    <div class="typecard c3 " aria-hidden="true">One search, every shop&#x27;s price.</div>
-    <img class="" src="/assets/img/entroonce-setup.png" alt="Entroonce&#x27;s setup page, finished and ready" width="1600" height="1000">
-    <div class="typecard c1 " aria-hidden="true">A folder of clips, sorted by game and date.</div>
-    <div class="typecard c4 " aria-hidden="true">Five kinds of question, one practice exam.</div>
+  <div class="rail">
+    <h2 id="work-h">Work</h2>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="live" aria-pressed="false">In use now</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web</button>
+      <button type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+      <button type="button" data-filter="source" aria-pressed="false">Source you can read</button>
+    </div>
+  </div>
+  <article class="proj full" id="shifties" data-tags="live web">
+    <div class="cap" data-r>
+      <h3><a href="/work/shifties">Shifties</a></h3>
+      <p class="lede">Staff rostering, clock-in, leave and bookings for restaurants, guest houses and schools, billed monthly in rand.</p>
+      <p class="meta">Rostering &amp; bookings, 2026<br>In use, and still growing</p>
+      <p class="meta">React 19, TypeScript, Vite, Tailwind, Django</p>
+      <p class="go"><a href="/work/shifties">How it is made</a> <a href="https://shifties.co.za">shifties.co.za</a></p>
+    </div>
+    <div class="frames">
+      <a class="f big" href="/work/shifties" data-r><video src="/assets/img/shifties-scatter.mp4" poster="/assets/img/shifties-scatter-poster.jpg" width="1600" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="Shift Scatter switching between the timeline, the roster and the printable preview"></video></a>
+      <a class="f" href="/work/shifties" data-r style="--i:1"><img src="/assets/img/shifties-roster.jpg" alt="A week&#x27;s staff roster made by Shift Scatter, with shift times and days off" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/shifties" data-r style="--i:2"><img src="/assets/img/shifties-dashboard.jpg" alt="The dashboard: team size, shifts this period and hours per day" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/shifties" data-r style="--i:3"><img src="/assets/img/shifties-control.jpg" alt="Control panel: today&#x27;s staff, and who&#x27;s on shift right now" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/shifties" data-r style="--i:4"><img src="/assets/img/shifties-budget.jpg" alt="Budgeting: the turnover target and the projection for the period" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:1"><img src="/assets/img/shifties-kiosk.jpg" alt="Kiosk mode on a shared tablet: the clock, rush hour and closing time" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:2"><img src="/assets/img/shifties-attendance.jpg" alt="Time &amp; attendance: every clock-in, with anything unusual flagged" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:3"><img src="/assets/img/shifties-my-shifts.jpg" alt="My Shifts: one staff member&#x27;s own week" width="1280" height="800" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:4"><img src="/assets/img/shifties-define-shift.jpg" alt="Define Shift: painting shifts onto the week" width="1280" height="800" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:1"><img src="/assets/img/shifties-permissions.jpg" alt="Permissions: who can do what, role by role" width="1280" height="800" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:2"><img src="/assets/img/shifties-setup.jpg" alt="First-run setup: the business, its roles, people and shifts" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:3"><img src="/assets/img/shifties-school-grid.jpg" alt="Schools mode: the staffing grid, teachers by period" width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <a class="f late" href="/work/shifties" data-r style="--i:4"><img src="/assets/img/shifties-school-cover.jpg" alt="Schools mode: the printable cover sheet for a teacher who is off" width="1280" height="800" loading="lazy" decoding="async"></a>
+
+    </div>
+  </article>
+  <article class="proj full" id="seqwence" data-tags="live desktop source">
+    <div class="cap" data-r>
+      <h3><a href="/work/seqwence">Seqwence</a></h3>
+      <p class="lede">A video editor that runs on your own PC: a multi-track timeline, effects, motion tracking, captions and lossless exports.</p>
+      <p class="meta">Desktop video editor, 2026<br>Public Beta since 30 November 2026</p>
+      <p class="meta">Node.js, JavaScript, WebGL, FFmpeg, Electron</p>
+      <p class="go"><a href="/work/seqwence">How it is made</a></p>
+    </div>
+    <div class="frames">
+      <a class="f big" href="/work/seqwence" data-r><img src="/assets/img/seqwence-editor.jpg" alt="The Seqwence editor: library, monitor, timeline and effect controls" width="1400" height="878" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/seqwence" data-r style="--i:1"><img src="/assets/img/seqwence-tracking.jpg" alt="Track &amp; follow: the tracked object&#x27;s box and path on the monitor" width="1400" height="878" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/seqwence" data-r style="--i:2"><img src="/assets/img/seqwence-track-box.jpg" alt="The tracked object&#x27;s box and its path, close up" width="695" height="434" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/seqwence" data-r style="--i:3"><img src="/assets/img/seqwence-effects.jpg" alt="Effect controls: tracked objects, smart light and camera shake" width="495" height="309" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/seqwence" data-r style="--i:4"><img src="/assets/img/seqwence-monitor.jpg" alt="The sequence monitor with its transport and guides" width="892" height="558" loading="lazy" decoding="async"></a>
+      <a class="f w2 late" href="/work/seqwence" data-r style="--i:1"><img src="/assets/img/seqwence-compare.jpg" alt="Compare: the edit beside the clips as they were shot" width="1400" height="508" loading="lazy" decoding="async"></a>
+      <a class="f w2 late" href="/work/seqwence" data-r style="--i:2"><img src="/assets/img/seqwence-timeline.jpg" alt="The timeline: a video track, an audio track and three clips" width="670" height="203" loading="lazy" decoding="async"></a>
+
+    </div>
+  </article>
+  <article class="proj tall" id="entroonce" data-tags="live source">
+    <div class="cap" data-r>
+      <h3><a href="/work/entroonce">Entroonce</a></h3>
+      <p class="lede">A Discord bot that plays each person&#x27;s intro when they join a voice channel, set up from a page in the browser.</p>
+      <p class="meta">Discord bot, 2026<br>Published 26 November 2026</p>
+      <p class="meta">Python, discord.py, aiohttp, SQLite, Docker</p>
+      <p class="go"><a href="/work/entroonce">How it is made</a></p>
+    </div>
+    <div class="frames">
+      <a class="f" href="/work/entroonce" data-r style="--i:1"><img src="/assets/img/entroonce-start.jpg" alt="Entroonce&#x27;s setup page at the start: paste the bot token" width="900" height="1125" loading="lazy" decoding="async"></a>
+      <a class="f" href="/work/entroonce" data-r style="--i:2"><img src="/assets/img/entroonce-done.jpg" alt="Entroonce&#x27;s setup page, finished and ready" width="900" height="1125" loading="lazy" decoding="async"></a>
+      <ul class="does" data-r>
+        <li><b>Intros and outros</b> When someone joins the voice channel, one of their intros plays; when they leave, their outro.</li>
+        <li><b>Fair turns</b> Intros take turns, least played first, so a new one is heard next.</li>
+        <li><b>A setup page, not config files</b> It checks the bot token with Discord, makes the invite link and lists your servers, roles and channels to pick from.</li>
+        <li><b>Clips from Seqwence</b> Seqwence sends a cut clip to the bot with one button, after a one-time link.</li>
+      </ul>
+    </div>
+  </article>
+  <div class="rest">
+    <article class="proj plain" id="fit" data-tags="live web" data-r>
+      <h3><a href="/work/fit">Fit</a></h3>
+      <p class="lede">An installable training log: a gym timer, streaks, a year heatmap, weight, sleep and food, and training groups.</p>
+      <ul class="does">
+        <li><b>Workouts</b> A live session screen with a timer and supersets, or just &quot;I went&quot;; plans you can share.</li>
+        <li><b>Streaks and a year heatmap</b> Every training day on one grid, with progress charts per exercise, goals and challenges.</li>
+        <li><b>Food and water</b> A food diary with macros, barcode scanning with an Open Food Facts lookup, kJ or kcal, and one-tap water.</li>
+        <li><b>An exercise catalogue</b> About 250 exercises with pictures and demonstrations, and search by describing the movement.</li>
+      </ul>
+      <p class="meta">Training log app, 2026. In use.<br>Next.js 16, TypeScript, Tailwind, Prisma, SQLite</p>
+      <p class="go"><a href="/work/fit">How it is made</a> <a href="https://fit.waldre.co.za">fit.waldre.co.za</a></p>
+    </article>
+    <article class="proj plain" id="household" data-tags="live web" data-r>
+      <h3><a href="/work/household">Household</a></h3>
+      <p class="lede">Shared shopping lists, a grocery price finder across South African retailers, a budget and a meal planner.</p>
+      <ul class="does">
+        <li><b>A grocery price finder</b> Searches Checkers, Shoprite, Pick n Pay, Woolworths, SPAR, Clicks, Dis-Chem and Takealot at once, matches the same product across shops, and compares pack sizes.</li>
+        <li><b>Specials and leaflets</b> This week&#x27;s specials and the shops&#x27; leaflets, in the app.</li>
+        <li><b>Shared shopping lists</b> Grouped by shop, with favourites and the best price next to each item.</li>
+        <li><b>A budget</b> Expenses split per person and per period, with amounts that can be hidden.</li>
+      </ul>
+      <p class="meta">Home &amp; money app, 2026. In use at home.<br>Next.js 16, React 19, TypeScript, Ant Design, SQLite</p>
+      <p class="go"><a href="/work/household">How it is made</a></p>
+    </article>
+    <article class="proj plain" id="clipstor" data-tags="desktop" data-r>
+      <h3><a href="/work/clipstor">Clipstor</a></h3>
+      <p class="lede">Batch-trim, compress, convert and sort game recordings on Windows, without opening an editor.</p>
+      <ul class="does">
+        <li><b>A clip sorter</b> Reads the file names NVIDIA and AMD recording software write, and sorts a folder into one per game, with an undo.</li>
+        <li><b>Batch renaming</b> Rename a whole folder of clips to one pattern.</li>
+        <li><b>A clip viewer</b> A table of every clip&#x27;s details with generated thumbnails.</li>
+        <li><b>A trimmer and render queue</b> Set in and out points while watching, add the trim to a queue, and let it render in order.</li>
+      </ul>
+      <p class="meta">Windows desktop tool, 2022. Finished.<br>C#, .NET Framework 4.8, Windows Forms, FFmpeg</p>
+      <p class="go"><a href="/work/clipstor">How it is made</a></p>
+    </article>
+    <article class="proj plain" id="examprepper" data-tags="desktop source" data-r>
+      <h3><a href="/work/examprepper">ExamPrepper</a></h3>
+      <p class="lede">Build practice exams from five question types, then sit them as practice tests.</p>
+      <ul class="does">
+        <li><b>Five question types</b> Open questions, multiple choice, true or false, fill in the blank, and match the columns.</li>
+        <li><b>Subjects and collections</b> Group questions by subject and put them together as an exam or a quick quiz.</li>
+        <li><b>Sit a test</b> One question at a time, back and forth, with results at the end.</li>
+        <li><b>No database</b> Everything is saved as JSON files next to the app.</li>
+      </ul>
+      <p class="meta">Study tool, 2023. Unfinished, code open.<br>C#, .NET 7, Windows Forms, JSON</p>
+      <p class="go"><a href="/work/examprepper">How it is made</a> <a href="https://github.com/RoyaleNite/ExamPrepper">github.com/RoyaleNite/ExamPrepper</a></p>
+    </article>
   </div>
 </section>
-
-<figure class="band">
-  <video src="/assets/img/shifties-scatter.mp4" poster="/assets/img/shifties-scatter-poster.jpg" width="1600" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="Shifties: Shift Scatter switching between the timeline, the roster and the printable preview"></video>
-  <figcaption>Shifties: a week's roster, made by Shift Scatter</figcaption>
-</figure>
 
 <section class="about" id="about" aria-label="About">
-  <div class="story" data-reveal>
-    <p><strong>I'm Waldre Roos,</strong> a freelance software developer in <mark class="hl a">Mbombela, South Africa</mark>. I make the software a <mark class="hl b">small business</mark> uses every day: the roster, the bookings, the leave forms, the price list, and the report someone used to put together by hand every Friday.</p>
-    <p>I design it, build it and then <mark class="hl c">host it on my own servers</mark>, so when something needs to change there is one person to call, and that person built it. <mark class="hl a">Shifties</mark>, my rostering and clock-in product, runs restaurants, guest houses and schools and is <mark class="hl b">billed monthly in rand</mark>.</p>
-    <p>Everything is made for the <mark class="hl c">phone in your pocket</mark> first, because that is where your staff will use it. <a class="hl" href="/contact">Tell me what yours runs on.</a></p>
+  <dl class="facts" data-r>
+    <dt>Based in</dt><dd>Mbombela, South Africa</dd>
+    <dt>Code</dt><dd><a href="https://github.com/RoyaleNite">github.com/RoyaleNite</a></dd>
+    <dt>Email</dt><dd><a href="mailto:hello@waldre.co.za">hello@waldre.co.za</a></dd>
+  </dl>
+  <div class="story" data-r>
+    <p><strong>I'm Waldre Roos, a software developer in Mbombela, South Africa.</strong> I build the whole of a product, from its screens to the servers it runs on. <a href="/work/shifties">Shifties</a>, my rostering product, is used by restaurants, guest houses and schools. <a href="/work/seqwence">Seqwence</a>, my video editor, went into public Beta in November 2026.</p>
+    <p>Most of it is React and TypeScript in front of Django or Node, on Linux servers I run myself, with deploys that test themselves before they go live. On the desktop it is Electron, C# and a great deal of FFmpeg.</p>
   </div>
 </section>
 
-<section class="services" aria-labelledby="svc-h">
+<section class="tools" aria-labelledby="tools-h">
   <div class="col">
-    <h2 id="svc-h" data-reveal>What I do</h2>
-    <div class="group" data-reveal style="--i:0">
-      <p>Build</p>
-      <ul>
-        <li><span class="name"><span class="dot" style="background:var(--hl-1)"></span><span>Web applications that work properly on a phone, with logins, payments, email and admin screens</span></span><span class="val">React · Django</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-1)"></span><span>Booking, rostering and admin systems to replace the spreadsheet, the group chat and the diary</span></span><span class="val">Shifties</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-1)"></span><span>Automation and internal tools: price scrapers, reports, imports, exports and nightly jobs</span></span><span class="val">Node · Python</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-1)"></span><span>Windows desktop tools, mostly for video</span></span><span class="val">C# · FFmpeg</span></li>
-      </ul>
-    </div>
-    <div class="group" data-reveal style="--i:1">
-      <p>Run</p>
-      <ul>
-        <li><span class="name"><span class="dot" style="background:var(--hl-2)"></span><span>Hosting on my own Linux servers</span></span><span class="val">nginx · Docker</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-2)"></span><span>Backups, updates and deploys that test themselves first</span></span><span class="val">Every release</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-2)"></span><span>Support: one person to call, who built it</span></span><span class="val">When it breaks</span></li>
-      </ul>
-    </div>
-    <div class="group" data-reveal style="--i:2">
-      <p>Stack</p>
-      <ul>
-        <li><span class="name"><span class="dot" style="background:var(--hl-3)"></span><span>Front end</span></span><span class="val">React · Next.js · TypeScript · Tailwind</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-3)"></span><span>Back end</span></span><span class="val">Django · Celery · Node.js · PostgreSQL · SQLite</span></li>
-        <li><span class="name"><span class="dot" style="background:var(--hl-3)"></span><span>Payments</span></span><span class="val">Paystack</span></li>
-      </ul>
-    </div>
+    <h2 id="tools-h" data-r>What I work with</h2>
+      <div class="group" data-r>
+        <h3>Front end</h3>
+        <ul>
+          <li><span>React and TypeScript</span><span class="val"><a href="/work/shifties">Shifties</a>, <a href="/work/fit">Fit</a>, <a href="/work/household">Household</a></span></li>
+          <li><span>Next.js</span><span class="val"><a href="/work/fit">Fit</a>, <a href="/work/household">Household</a></span></li>
+          <li><span>Tailwind</span><span class="val"><a href="/work/shifties">Shifties</a>, <a href="/work/fit">Fit</a></span></li>
+          <li><span>WebGL</span><span class="val"><a href="/work/seqwence">Seqwence</a></span></li>
+        </ul>
+      </div>
+      <div class="group" data-r>
+        <h3>Back end</h3>
+        <ul>
+          <li><span>Django, Celery and Redis</span><span class="val"><a href="/work/shifties">Shifties</a></span></li>
+          <li><span>Node.js</span><span class="val"><a href="/work/seqwence">Seqwence</a>, <a href="/work/fit">Fit</a>, <a href="/work/household">Household</a></span></li>
+          <li><span>Python</span><span class="val"><a href="/work/shifties">Shifties</a>, <a href="/work/entroonce">Entroonce</a></span></li>
+          <li><span>PostgreSQL</span><span class="val"><a href="/work/shifties">Shifties</a></span></li>
+          <li><span>SQLite</span><span class="val"><a href="/work/fit">Fit</a>, <a href="/work/household">Household</a>, <a href="/work/entroonce">Entroonce</a></span></li>
+        </ul>
+      </div>
+      <div class="group" data-r>
+        <h3>Desktop and video</h3>
+        <ul>
+          <li><span>FFmpeg</span><span class="val"><a href="/work/seqwence">Seqwence</a>, <a href="/work/clipstor">Clipstor</a></span></li>
+          <li><span>Electron</span><span class="val"><a href="/work/seqwence">Seqwence</a></span></li>
+          <li><span>C# and Windows Forms</span><span class="val"><a href="/work/clipstor">Clipstor</a>, <a href="/work/examprepper">ExamPrepper</a></span></li>
+          <li><span>C++, an OpenFX host</span><span class="val"><a href="/work/seqwence">Seqwence</a></span></li>
+        </ul>
+      </div>
+      <div class="group" data-r>
+        <h3>Running it</h3>
+        <ul>
+          <li><span>Docker</span><span class="val"><a href="/work/shifties">Shifties</a>, <a href="/work/entroonce">Entroonce</a></span></li>
+          <li><span>nginx on my own Linux servers</span><span class="val"><a href="/work/household">Household</a></span></li>
+          <li><span>Playwright and Vitest</span><span class="val"><a href="/work/household">Household</a></span></li>
+        </ul>
+      </div>
   </div>
 </section>
-
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <div class="col">
-    <h2 class="prompt" id="contact-h" data-reveal>What does your business run on now?</h2>
-    <p class="prompt-2" data-reveal>Tell me, and what it should do instead.</p>
-    <form data-mail action="mailto:hello@waldre.co.za" method="post" enctype="text/plain" data-reveal style="--i:1">
-      <label class="sr-only" for="msg">Your message</label>
-      <textarea id="msg" name="message" rows="1" placeholder="We do the roster in Excel and…"></textarea>
-      <button type="submit" aria-label="Send by email">→</button>
-    </form>
-    <p class="next" data-reveal style="--i:2">Sending opens your email app with your message in it, addressed to me. I read and answer every one myself.</p>
-    <dl data-reveal style="--i:3">
-      <dt>Email</dt><dd><a href="mailto:hello@waldre.co.za">hello@waldre.co.za</a></dd>
-      <dt>Based in</dt><dd>Mbombela, South Africa</dd>
-      <dt>Code</dt><dd><a href="https://github.com/RoyaleNite">github.com/RoyaleNite</a></dd>
-    </dl>
-  </div>
-</section>
-
 </main>
-<footer class="foot">
-  <div class="invite" data-reveal>
-    <p>Outgrown the spreadsheet?</p>
-    <a class="button dark" href="/contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+<footer class="board" id="contact" aria-label="Contact">
+  <a class="tile act" href="mailto:hello@waldre.co.za">
+    <span class="big">Write to me</span>
+    <span class="addr">hello@waldre.co.za</span>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 40 40 8M14 8h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+  </a>
+  <a class="tile" href="https://github.com/RoyaleNite">
+    <span class="big">GitHub</span>
+    <span class="addr">github.com/RoyaleNite</span>
+  </a>
+  <div class="tile">
+    <span class="big">Mbombela, South Africa</span>
+    <span class="addr" data-clock>South African Standard Time, UTC+2</span>
   </div>
-  <div class="links" data-reveal style="--i:1">
-    <a href="mailto:hello@waldre.co.za">hello@waldre.co.za</a>
-    <a href="https://github.com/RoyaleNite">GitHub</a>
-    <a href="https://shifties.co.za">Shifties</a>
-    <a href="/#work">All work</a>
-  </div>
-  <div class="legal">
-    <span>© 2026 Waldre Roos · Mbombela, South Africa</span>
-    <span>Set in Instrument Serif and Instrument Sans</span>
-  </div>
-  <p class="name" aria-hidden="true">Waldre Roos</p>
+  <nav class="tile" aria-label="Footer">
+    <a href="/#work">Work</a>
+    <a href="/#now">Now</a>
+    <a href="/#about">About</a>
+    <a href="https://shifties.co.za">shifties.co.za</a>
+  </nav>
+  <p class="legal">© 2026 Waldre Roos. Every screen on this site is the real product, showing demo data.</p>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
