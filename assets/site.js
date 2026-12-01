@@ -16,6 +16,24 @@
     root.classList.add('shown');
   }
 
+  // the bar: a line under it once the page has moved, and a mark on the section in view
+  var bar = document.querySelector('.top');
+  var spots = [];
+  document.querySelectorAll('.top nav a[href^="/#"]').forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(2));
+    if (el) spots.push({ link: a, el: el });
+  });
+  var queued = false;
+  var where = function () {
+    queued = false;
+    if (bar) bar.classList.toggle('stuck', window.scrollY > 8);
+    var line = window.innerHeight * 0.35, current = null;
+    spots.forEach(function (s) { if (s.el.getBoundingClientRect().top <= line) current = s; });
+    spots.forEach(function (s) { s.link.classList.toggle('here', s === current); });
+  };
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(where); } }, { passive: true });
+  where();
+
   // filters over the work
   var buttons = document.querySelectorAll('[data-filter]');
   var projects = document.querySelectorAll('.proj');

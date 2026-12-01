@@ -266,7 +266,7 @@ def head(title, desc, path, image=None):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0c0f">
+<meta name="theme-color" content="#08090c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -335,7 +335,8 @@ def tile(p):
       <ul class="does">
 {feats}
       </ul>
-      <p class="meta">{e(p["kind"])}, {p["year"]}. {e(p["state"])}.<br>{e(", ".join(p["stack"][:5]))}</p>
+      <p class="chip">{e(p["state"])}</p>
+      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(", ".join(p["stack"][:5]))}</p>
       <p class="go">{" ".join(links(p))}</p>
     </article>"""
 
@@ -345,8 +346,8 @@ def sheet(p, first):
     cap = f"""    <div class="cap" data-r>
       <h3><a href="{href}">{e(p["name"])}</a></h3>
       <p class="lede">{e(p["lede"])}</p>
-      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(p["state"])}</p>
-      <p class="meta">{e(", ".join(p["stack"][:5]))}</p>
+      <p class="chip">{e(p["state"])}</p>
+      <p class="meta">{e(p["kind"])}, {p["year"]}<br>{e(", ".join(p["stack"][:5]))}</p>
       <p class="go">{" ".join(links(p))}</p>
     </div>"""
     cells = []
@@ -414,7 +415,7 @@ def home():
 
 <section class="work" id="work" aria-labelledby="work-h">
   <div class="rail">
-    <h2 id="work-h">Work</h2>
+    <h2 id="work-h">Work <span class="count">{len(WORK)} projects</span></h2>
     <div class="filters" role="group" aria-label="Show">
 {filters}
     </div>
@@ -425,18 +426,21 @@ def home():
   </div>
 </section>
 
-<section class="about" id="about" aria-label="About">
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="side">
+  <h2 id="about-h">About</h2>
   <dl class="facts" data-r>
     <dt>Code</dt><dd><a href="{GITHUB}">github.com/RoyaleNite</a></dd>
     <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
   </dl>
+  </div>
   <div class="story" data-r>
     <p><strong>I'm Waldre Roos, a South African software developer.</strong> I build the whole of a product, from its screens to the servers it runs on. <a href="/work/shifties">Shifties</a>, my rostering product, is used by restaurants, guest houses and schools. <a href="/work/seqwence">Seqwence</a>, my video editor, went into public Beta in November 2026.</p>
     <p>Most of it is React and TypeScript in front of Django or Node, on Linux servers I run myself, with deploys that test themselves before they go live. On the desktop it is Electron, C# and a great deal of FFmpeg.</p>
   </div>
 </section>
 
-<section class="tools" aria-labelledby="tools-h">
+<section class="tools" id="tools" aria-labelledby="tools-h">
   <div class="col">
     <h2 id="tools-h" data-r>What I work with</h2>
 {tools}
