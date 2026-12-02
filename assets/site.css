@@ -339,6 +339,27 @@ nav.tile a:hover { color: var(--ink); }
   .strip .narrow { display: inline; }
   .top nav { gap: 0.7rem; }
   .top .button { padding: 0 0.6rem; }
+  /* the top bar fits one row on every phone: About is in the footer too */
+  .top nav a[href="/#about"] { display: none; }
+}
+@media (max-width: 360px) {
+  .top nav a[href="/#apps"] { display: none; }
+  .go a { font-size: 0.9em; }
+}
+@media (max-width: 420px) {
+  /* the longest one-word titles (ExamPrepper, Coffee Rewards) fit beside their logo */
+  .case-head h1 { font-size: min(var(--s-display), 12.5vw); }
+}
+.go a { overflow-wrap: anywhere; }
+/* touch: every link at least a thumb high (inline links get the room without moving the text) */
+@media (pointer: coarse) {
+  .top .who, .top nav a:not(.button) { padding-block: 0.8rem; }
+  .top .button { min-height: 2.75rem; }
+  :root { --strip: 2.75rem; }
+  nav.tile { gap: 0; }
+  nav.tile a { padding-block: 0.55rem; }
+  .now li a { padding-block: 0.75rem; }
+  .tools .val a, .crumb a, .facts a, .story a, .go a, .case-head a, .name h3 a { padding-block: 0.6rem; }
 }
 
 /* ---------------------------------------------------------------- depth
