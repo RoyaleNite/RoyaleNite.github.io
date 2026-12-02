@@ -333,8 +333,11 @@ nav.tile a:hover { color: var(--ink); }
   .feat { grid-template-columns: 1fr; }
   .next { display: flex; flex-direction: column; gap: 0.25rem; }
 }
-@media (max-width: 420px) {
+/* narrower windows: Portfolio and Earlier go first (the footer has them too) */
+@media (max-width: 640px) {
   .top nav a[href="/#earlier"], .top nav a[href="/#pieces"] { display: none; }
+}
+@media (max-width: 420px) {
   .strip .wide { display: none; }
   .strip .narrow { display: inline; }
   .top nav { gap: 0.7rem; }
